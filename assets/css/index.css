@@ -51,3 +51,9 @@ h1{font:300 clamp(2rem,4.4vw,3.8rem)/1.15 Sora,sans-serif;letter-spacing:.1em;wh
   .brand{top:16px;left:16px}.status{top:16px;right:16px}.note{display:none}
 }
 @media(prefers-reduced-motion:reduce){#start::after,.note,.status i{animation:none}}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gold{color:var(--gold)}.cyan{color:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));animation:pulse 2.8s ease-in-out infinite}
+#start{display:inline-flex;align-items:center;gap:14px;padding:18px 40px 18px 48px}
+#start .ic{transition:transform .4s var(--ease)}
+#start:hover .ic{transform:translateX(5px)}
+@media(prefers-reduced-motion:reduce){.cyan{animation:none}}
