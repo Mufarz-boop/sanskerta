@@ -6,7 +6,7 @@ S.fit = (c, w = innerWidth, h = innerHeight) => {
 };
 S.rain = canvas => {
   const glyphs = 'अआइईउकखगचजटतदनपबमयरलवसह';
-  const colors = ['#C49A55', '#D8BD91', '#b9782f'];
+  const colors = ['#D9AD66', '#F2D7A6', '#8f8a99'];
   let ctx, drops, id, last = 0;
   const resize = () => {
     ctx = S.fit(canvas);
@@ -19,7 +19,7 @@ S.rain = canvas => {
     id = requestAnimationFrame(draw);
     if (t - last < 50) return;
     last = t;
-    ctx.globalAlpha = 0.18; ctx.fillStyle = '#0b0705';
+    ctx.globalAlpha = 0.18; ctx.fillStyle = '#07070A';
     ctx.fillRect(0, 0, innerWidth, innerHeight);
     for (const d of drops) {
       ctx.globalAlpha = 0.2 + d.z * 0.7;
@@ -70,7 +70,7 @@ S.gateway = () => {
     cur.y += (dy * near * 0.12 - cur.y) * 0.05;
     cur.glow += (near - cur.glow) * 0.05;
     a.clearRect(0, 0, innerWidth, innerHeight);
-    a.fillStyle = '#D8BD91';
+    a.fillStyle = '#F2D7A6';
     for (const p of dust) {
       if (!S.still) p.y -= 0.08 + p.z * 0.2;
       if (p.y < 0) p.y = innerHeight;
@@ -83,8 +83,8 @@ S.gateway = () => {
     o.clearRect(0, 0, size, size);
     const c = size / 2, cx = c + cur.x, cy = c + cur.y + Math.sin(t * 0.8) * 6;
     const g = o.createRadialGradient(c, c, 0, c, c, c);
-    g.addColorStop(0, `rgba(196,154,85,${0.2 + cur.glow * 0.2 + Math.sin(t) * 0.03})`);
-    g.addColorStop(1, 'rgba(196,154,85,0)');
+    g.addColorStop(0, `rgba(217,173,102,${0.2 + cur.glow * 0.2 + Math.sin(t) * 0.03})`);
+    g.addColorStop(1, 'rgba(217,173,102,0)');
     o.fillStyle = g; o.fillRect(0, 0, size, size);
     const ry = t * 0.25 + cur.x * 0.01;
     state.screen = pts.map(([x, y, z]) => {
@@ -92,12 +92,12 @@ S.gateway = () => {
       const s = size * 0.4 * (3 / (3 - Z));
       const px = cx + X * s, py = cy + y * s;
       o.globalAlpha = 0.25 + (Z + 1) * 0.35;
-      o.fillStyle = Z > 0 ? '#D8BD91' : '#C49A55';
+      o.fillStyle = Z > 0 ? '#F2D7A6' : '#D9AD66';
       o.fillRect(px, py, 1.6 + Z * 0.6, 1.6 + Z * 0.6);
       return [box.left + px, box.top + py];
     });
-    o.globalAlpha = 1; o.fillStyle = '#F3E8D2';
-    o.font = `${size * 0.24}px "Cormorant Garamond", serif`;
+    o.globalAlpha = 1; o.fillStyle = '#FFFFFF';
+    o.font = `${size * 0.24}px "Noto Sans Devanagari", sans-serif`;
     o.textAlign = 'center'; o.textBaseline = 'middle';
     o.fillText('स', cx, cy);
     if (state.on) id = requestAnimationFrame(draw);
@@ -172,7 +172,7 @@ S.initiate = (gate, destination) => {
     add(x, y, 1 + (x - r.left) / r.width * 0.8, 2);
   }
   const clamp = v => Math.max(0, Math.min(1, v));
-  const colors = ['#F3E8D2', '#D8BD91', '#C49A55'], R = Math.hypot(W, H) / 2;
+  const colors = ['#FFFFFF', '#F2D7A6', '#D9AD66'], R = Math.hypot(W, H) / 2;
   const clock = { t: 0 };
   const render = () => {
     const t = clock.t;
@@ -203,7 +203,7 @@ S.initiate = (gate, destination) => {
     const light = v * (1 - burst);
     if (light > 0) {
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 40 + light * 160);
-      g.addColorStop(0, `rgba(243,232,210,${light * 0.25})`); g.addColorStop(1, 'rgba(196,154,85,0)');
+      g.addColorStop(0, `rgba(255,255,255,${light * 0.25})`); g.addColorStop(1, 'rgba(217,173,102,0)');
       ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
   };
