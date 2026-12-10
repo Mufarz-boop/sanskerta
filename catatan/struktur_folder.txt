@@ -1,0 +1,22 @@
+sanskerta/
+    assets/
+        css/
+            error.css
+            index.css
+            landing_page.css
+        font/
+        icon/
+        image/
+        js/
+            index.js
+    catatan/
+        struktur_folder.txt
+    pages/
+        encyclopedia/
+        error/
+            403.html
+            404.html
+            500.html
+        landing_page/
+            about.html
+    index.html
