@@ -3,7 +3,7 @@
 html,body{height:100%;overflow-x:hidden;background:var(--night);color:var(--ivory);font:300 1rem/1.7 Jost,sans-serif}
 body{background:transparent}
 /* GANTI GAMBAR BACKGROUND DI SINI. Angka a6 dan f2 = tingkat gelap lapisan (00 bening, ff pekat) */
-body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:var(--bgo,1);background:radial-gradient(ellipse at 50% 45%,#291b13a6,#0b0705f2 80%),url("../image/background.jpg") center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:var(--bgo,1);background:radial-gradient(ellipse at 50% 45%,#291b13a6,#0b0705f2 80%),url("../image/gateway_background.png") center/cover no-repeat}
 #ambient,#fx,#flash,#loader{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #gate{position:relative;min-height:100%;display:grid;place-items:center;padding:24px}
 #panel{position:relative;width:min(1100px,100%);min-height:min(620px,82vh);display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:clamp(24px,5vw,72px);isolation:isolate}
