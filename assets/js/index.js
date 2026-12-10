@@ -162,6 +162,12 @@ S.initiate = (gate, destination) => {
   }
   gate.screen.forEach(([x, y]) => add(x, y, 0.6 + Math.random() * 0.8, 1));
   gate.dust.forEach(p => add(p.x, p.y, 0, 2));
+  const floats = [...document.querySelectorAll('.float')];
+  floats.forEach(el => {
+    const f = el.getBoundingClientRect();
+    for (let i = 0; f.width && i < max * 0.03; i++)
+      add(f.left + Math.random() * f.width, f.top + Math.random() * f.height, 0.3 + Math.random() * 0.8, i % 3);
+  });
   const r = $('panel').getBoundingClientRect();
   while (parts.length < max) {
     let x = r.left + Math.random() * r.width, y = r.top + Math.random() * r.height;
@@ -218,6 +224,8 @@ S.initiate = (gate, destination) => {
   tl.to(clock, { t: 6.6, duration: 6.6, ease: 'none', onUpdate: render }, 0)
     .to(btn, { scale: 1.07, duration: 0.18, yoyo: true, repeat: 1 }, 0);
   wipe(btn, 0.2); wipe($('title'), 0.45); wipe($('tagline'), 0.65); wipe($('orb'), 0.9);
+  floats.forEach(el => wipe(el, 0.35));
+  wipe(document.querySelector('.scene'), 1.1);
   tl.to($('panel'), { '--glass': 0, duration: 1.2 }, 1)
     .to($('ambient'), { opacity: 0, duration: 0.5 }, 0.1)
     .to($('flash'), { opacity: 0.7, duration: 0.18 }, 5.35)
@@ -245,8 +253,22 @@ S.initiate = (gate, destination) => {
     stopRain(); loader.remove();
     $('gate').inert = false;
   });
+  // parallax dan tombol magnetik
+  const hover = e => {
+    if (S.still || button.disabled) return;
+    const root = document.documentElement.style, b = button.getBoundingClientRect();
+    root.setProperty('--px', e.clientX / innerWidth - 0.5);
+    root.setProperty('--py', e.clientY / innerHeight - 0.5);
+    const mx = parseFloat(button.style.getPropertyValue('--mx')) || 0, my = parseFloat(button.style.getPropertyValue('--my')) || 0;
+    const dx = e.clientX - (b.left - mx + b.width / 2), dy = e.clientY - (b.top - my + b.height / 2);
+    const k = e.pointerType === 'mouse' && Math.hypot(dx, dy) < 160 ? 0.18 : 0;
+    button.style.setProperty('--mx', dx * k + 'px');
+    button.style.setProperty('--my', dy * k + 'px');
+  };
+  addEventListener('pointermove', hover);
   button.addEventListener('click', () => {
     button.disabled = true;
+    removeEventListener('pointermove', hover);
     S.initiate(gate, 'pages/landing_page/about.html#gerbang');
   }, { once: true });
   // tombol Back dari about.html: muat ulang agar gerbang utuh kembali

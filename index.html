@@ -11,12 +11,27 @@
 <canvas id="ambient" aria-hidden="true"></canvas>
 <main id="gate" inert>
   <section id="panel">
+    <svg class="scene" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#06131d"/><stop offset=".65" stop-color="#16525a"/><stop offset="1" stop-color="#d9ad66"/></linearGradient>
+        <radialGradient id="sun"><stop stop-color="#fff4da" stop-opacity=".9"/><stop offset=".3" stop-color="#d9ad66" stop-opacity=".45"/><stop offset="1" stop-color="#7ee7e0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1200" height="720" fill="url(#sky)"/>
+      <circle class="l1" cx="700" cy="360" r="340" fill="url(#sun)"/>
+      <path class="l1" fill="#1c5a60" opacity=".75" d="M-40 520L170 390 300 470 460 360 640 510 790 450 960 530 1100 400 1240 480V760H-40Z"/>
+      <path class="l2" fill="#0d343d" d="M-40 590Q180 450 390 580T800 590Q990 480 1240 560V760H-40Z"/>
+      <path class="l3" fill="#06171d" d="M-40 650Q250 560 560 670T1240 630V760H-40Z"/>
+      <g class="l2" fill="none" stroke="#b9fff6"><path opacity=".35" d="M-40 600C260 480 520 720 820 600S1120 520 1240 560"/><path opacity=".15" stroke-width="14" d="M-40 625C260 505 520 745 820 625S1120 545 1240 585"/></g>
+    </svg>
+    <div class="float glass brand"><b>स</b> Sanskerta</div>
+    <div class="float glass status"><i></i> Gerbang terbuka</div>
     <div class="copy">
       <h1 id="title">SANSKERTA</h1>
       <p id="tagline">Di balik aksara, sebuah dunia menunggu.</p>
       <button id="start" type="button">MULAI</button>
     </div>
     <canvas id="orb" role="img" aria-label="Aksara Sa di dalam cincin emas"></canvas>
+    <aside class="float glass note"><strong>संस्कृत</strong><span>Saṃskṛta, “yang disempurnakan”</span></aside>
   </section>
 </main>
 <div id="loader" aria-hidden="true"><canvas id="rain"></canvas><span>SANSKERTA</span></div>
