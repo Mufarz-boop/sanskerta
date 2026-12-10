@@ -8,6 +8,7 @@ sanskerta/
         icon/
         image/
         js/
+            about.js
             index.js
     catatan/
         struktur_folder.txt
