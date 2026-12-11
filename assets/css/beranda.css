@@ -46,7 +46,7 @@ html.from-gateway .handoff { opacity: 1; }
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--void) url("../image/gateway_background.png") 70% center / cover no-repeat;
+  background: linear-gradient(200deg, #7F9993, #2F4A46);
 }
 .bg::after {
   content: "";
@@ -54,11 +54,11 @@ html.from-gateway .handoff { opacity: 1; }
   inset: 0;
   background:
     linear-gradient(100deg,
-      rgba(21, 10, 6, 0.97) 0%,
-      rgba(21, 10, 6, 0.93) 34%,
-      rgba(33, 17, 11, 0.72) 58%,
-      rgba(41, 21, 14, 0.5) 100%),
-    linear-gradient(to bottom, rgba(21, 10, 6, 0.55), transparent 28%, transparent 70%, rgba(21, 10, 6, 0.85));
+      rgba(31,51,48, 0.97) 0%,
+      rgba(31,51,48, 0.93) 34%,
+      rgba(39,62,58, 0.72) 58%,
+      rgba(47,74,70, 0.5) 100%),
+    linear-gradient(to bottom, rgba(31,51,48, 0.55), transparent 28%, transparent 70%, rgba(31,51,48, 0.85));
 }
 
 /* ---------- Navbar ---------- */
@@ -76,10 +76,10 @@ html.from-gateway .handoff { opacity: 1; }
 .nav.is-scrolled {
   padding-top: 16px;
   padding-bottom: 16px;
-  background: rgba(21, 10, 6, 0.8);
+  background: rgba(31,51,48, 0.8);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border-bottom-color: rgba(217, 173, 102, 0.16);
+  border-bottom-color: rgba(255,242,122, 0.16);
 }
 
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--antique-gold); }
@@ -100,7 +100,7 @@ html.from-gateway .handoff { opacity: 1; }
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(244, 229, 211, 0.72);
+  color: rgba(234,243,238, 0.72);
   transition: color 0.35s ease;
 }
 .nav__menu a::after {
@@ -122,7 +122,7 @@ html.from-gateway .handoff { opacity: 1; }
   display: none;
   width: 42px; height: 42px;
   flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-  background: none; border: 1px solid rgba(217, 173, 102, 0.35); border-radius: 50%;
+  background: none; border: 1px solid rgba(255,242,122, 0.35); border-radius: 50%;
   cursor: pointer;
 }
 .nav__toggle span { width: 16px; height: 1.5px; background: var(--antique-gold); transition: transform 0.3s ease, opacity 0.3s ease; }
@@ -172,7 +172,7 @@ main {
   line-height: 1.04;
   letter-spacing: -0.015em;
   color: var(--literary-ivory);
-  text-shadow: 0 2px 30px rgba(21, 10, 6, 0.55);
+  text-shadow: 0 2px 30px rgba(31,51,48, 0.55);
 }
 .hero__title em { font-style: italic; font-weight: 600; color: var(--antique-gold); }
 
@@ -183,7 +183,7 @@ main {
   font-size: clamp(0.98rem, 1.25vw, 1.1rem);
   font-weight: 400;
   line-height: 1.85;
-  color: rgba(255, 241, 220, 0.8);
+  color: rgba(255,255,255, 0.8);
 }
 
 .hero__actions { margin-top: 44px; }
@@ -200,11 +200,11 @@ main {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  box-shadow: 0 10px 30px -12px rgba(217, 155, 80, 0.55);
+  box-shadow: 0 10px 30px -12px rgba(245,233,96, 0.55);
   transition: background-color 0.35s ease, transform 0.35s var(--ease-cine), box-shadow 0.35s ease;
 }
 .btn__arrow { width: 20px; height: 20px; transition: transform 0.4s var(--ease-cine); }
-.btn:hover { background: var(--amber-hover); transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(229, 174, 104, 0.6); }
+.btn:hover { background: var(--amber-hover); transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(255,246,150, 0.6); }
 .btn:hover .btn__arrow { transform: translateX(5px); }
 .btn:focus-visible, .nav a:focus-visible, .brand:focus-visible, .nav__toggle:focus-visible {
   outline: 2px solid var(--literary-ivory);
@@ -216,7 +216,7 @@ main {
   padding: 22px clamp(24px, 6vw, 88px) 30px;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
-  color: rgba(244, 229, 211, 0.45);
+  color: rgba(234,243,238, 0.45);
 }
 
 /* ---------- PHASE 06 — Beranda Reveal ----------
@@ -258,7 +258,7 @@ html.is-revealing .rule.rv { animation-name: ruleIn; transform-origin: left; }
     gap: 0;
     padding: 8px 24px 20px;
     background: var(--void);
-    border-bottom: 1px solid rgba(217, 173, 102, 0.2);
+    border-bottom: 1px solid rgba(255,242,122, 0.2);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
@@ -267,13 +267,13 @@ html.is-revealing .rule.rv { animation-name: ruleIn; transform-origin: left; }
   .nav__menu.is-open { opacity: 1; visibility: visible; transform: none; }
   html.js:not(.is-revealing):not(.is-revealed) .nav__menu.rv { opacity: 0; }
   html.is-revealing .nav__menu.rv { animation: none; }
-  .nav__menu a { padding: 15px 0; border-bottom: 1px solid rgba(217, 173, 102, 0.1); }
+  .nav__menu a { padding: 15px 0; border-bottom: 1px solid rgba(255,242,122, 0.1); }
   .nav__menu a::after { display: none; }
 
   .bg::after {
     background:
-      linear-gradient(to bottom, rgba(21, 10, 6, 0.9), rgba(21, 10, 6, 0.8) 45%, rgba(21, 10, 6, 0.95)),
-      linear-gradient(100deg, rgba(21, 10, 6, 0.4), transparent);
+      linear-gradient(to bottom, rgba(31,51,48, 0.9), rgba(31,51,48, 0.8) 45%, rgba(31,51,48, 0.95)),
+      linear-gradient(100deg, rgba(31,51,48, 0.4), transparent);
   }
 }
 

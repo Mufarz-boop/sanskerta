@@ -43,7 +43,7 @@ body {
 
 .gateway__bg {
   z-index: 0;
-  background: url("../image/gateway_background.png") center / cover no-repeat;
+  background: linear-gradient(200deg, #7F9993, #2F4A46);
   opacity: 0;
   animation: gwFade 2.6s ease-out 0.2s forwards;
 }
@@ -52,18 +52,18 @@ body {
   z-index: 1;
   background:
     radial-gradient(ellipse 62% 70% at 50% 50%,
-      rgba(41, 21, 14, 0.90) 0%,
-      rgba(50, 26, 19, 0.78) 45%,
-      rgba(41, 21, 14, 0.35) 100%),
-    linear-gradient(to bottom, rgba(41, 21, 14, 0.25), rgba(41, 21, 14, 0.45));
+      rgba(47,74,70, 0.90) 0%,
+      rgba(60,90,85, 0.78) 45%,
+      rgba(47,74,70, 0.35) 100%),
+    linear-gradient(to bottom, rgba(47,74,70, 0.25), rgba(47,74,70, 0.45));
 }
 
 /* Cahaya keemasan yang muncul perlahan */
 .gateway__glow {
   z-index: 2;
   background:
-    radial-gradient(60% 55% at 78% 6%, rgba(217, 173, 102, 0.36), transparent 70%),
-    radial-gradient(45% 40% at 50% 52%, rgba(217, 155, 80, 0.16), transparent 70%);
+    radial-gradient(60% 55% at 78% 6%, rgba(255,242,122, 0.36), transparent 70%),
+    radial-gradient(45% 40% at 50% 52%, rgba(245,233,96, 0.16), transparent 70%);
   opacity: 0;
   animation: gwGlow 3.4s ease-out 1s forwards;
 }
@@ -106,7 +106,7 @@ body {
   letter-spacing: 0.08em;
   padding-left: 0.08em;
   color: var(--literary-ivory);
-  text-shadow: 0 2px 18px rgba(41, 21, 14, 0.6);
+  text-shadow: 0 2px 18px rgba(47,74,70, 0.6);
   animation-name: gwTitle;
   animation-duration: 1.8s;
 }
@@ -128,7 +128,7 @@ body {
   max-width: 90vw;
   font-size: calc(11.5 * var(--u));
   line-height: 1.8;
-  color: rgba(255, 241, 220, 0.85);
+  color: rgba(255,255,255, 0.85);
   text-wrap: balance;
 }
 
@@ -197,7 +197,7 @@ body {
   background: #fff;
   opacity: 0;
   transform: scaleX(0);
-  box-shadow: 0 0 18px 3px rgba(255, 241, 220, 0.85);
+  box-shadow: 0 0 18px 3px rgba(255,255,255, 0.85);
 }
 
 /* ---------- Util ---------- */

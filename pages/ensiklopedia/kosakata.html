@@ -13,18 +13,19 @@
   <header class="nav">
     <a class="brand" href="../landing_page/beranda.html">SASTRA</a>
     <button class="nav__toggle" id="toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav class="nav__menu" id="menu" aria-label="Navigasi utama"><a href="../landing_page/beranda.html">Beranda</a><a href="../landing_page/ensiklopedia.html" aria-current="page">Ensiklopedia</a><a href="../landing_page/kontributor.html">Kontributor</a><a href="../landing_page/ruang_sastra.html">Ruang Sastra</a><a href="../landing_page/tentang.html">Tentang</a></nav>
+    <nav class="nav__menu" id="menu" aria-label="Navigasi utama"><a href="../landing_page/beranda.html">Beranda</a><a href="../landing_page/ensiklopedia.html" aria-current="page">Ensiklopedia</a><a href="../landing_page/ruang_sastra.html">Ruang Sastra</a></nav>
   </header>
   <main>
     <nav class="jejak" aria-label="Breadcrumb"><a href="../landing_page/ensiklopedia.html">Ensiklopedia</a> / <a href="aula_perpustakaan.html">Aula Perpustakaan</a> / <span aria-current="page">Kosakata</span></nav>
     <header class="pembuka">
-      <p class="pembuka__label">THE WORD ARCHIVE</p>
+      <p class="pembuka__label">Arsip kataku</p>
       <h1>Sebuah Kata, Seribu Kemungkinan Makna.</h1>
-      <p>Telusuri berbagai kosakata bahasa Indonesia, pahami maknanya, dan temukan kata-kata yang mungkin belum pernah kamu kenal sebelumnya.</p>
+      <p>Telusuri berbagai kosakata Sanskerta dan diksi, pahami maknanya, dan temukan kata-kata yang mungkin belum pernah kamu kenal sebelumnya.</p>
     </header>
     <p class="posisi" id="posisi" aria-live="polite"></p>
     <form class="cari" id="form" role="search">
       <label class="cari__kata">Cari kata<input id="q" type="search" autocomplete="off" placeholder="Ketik kosakata…"></label>
+      <label>Jenis<select id="jenis"><option value="">Semua jenis</option><option>Sanskerta</option><option>Diksi</option></select></label>
       <label>Mahāvarga<select id="maha"></select></label>
       <label>Upavarga<select id="upa"></select></label>
       <label>Kelas kata<select id="kelas"></select></label>
