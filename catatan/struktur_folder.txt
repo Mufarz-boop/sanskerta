@@ -1,6 +1,8 @@
 sastra/
     assets/
         css/
+            kosakata.css
+            aula_perpustakaan.css
             beranda.css
             ensiklopedia.css
             kontributor.css
@@ -16,6 +18,8 @@ sastra/
             gateway_background.png
             lanskap-malam.svg
         js/
+            kosakata.js
+            aula_perpustakaan.js
             beranda.js
             ensiklopedia.js
             kontributor.js
@@ -27,6 +31,7 @@ sastra/
         struktur_folder.txt
     pages/
         ensiklopedia/
+            kosakata.html
             aula_perpustakaan.html
         error/
             403.html
