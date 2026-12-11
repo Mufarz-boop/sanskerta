@@ -6,18 +6,25 @@ sanskerta/
             landing_page.css
         font/
         icon/
+            favicon.svg
         image/
+            gateway_background.png
+            lanskap-malam.svg
         js/
             about.js
             index.js
     catatan/
         struktur_folder.txt
     pages/
-        encyclopedia/
+        ensiklopedia/
         error/
             403.html
             404.html
             500.html
         landing_page/
-            about.html
+            beranda.html
+            ensiklopedia.html
+            kontributor.html
+            ruang_sastra.html
+            tentang.html
     index.html
