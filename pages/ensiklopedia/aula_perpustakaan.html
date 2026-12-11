@@ -7,7 +7,6 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icon/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
-  <link rel="stylesheet" href="../../assets/css/ensiklopedia.css">
   <link rel="stylesheet" href="../../assets/css/aula_perpustakaan.css">
 </head>
 <body class="aula">
@@ -18,14 +17,17 @@
   </header>
 
   <main>
-    <section class="pintu">
-      <div class="pintu__teks">
-        <h1>Aula Perpustakaan</h1>
-        <p>Setiap kata memiliki tempatnya, setiap makna memiliki ceritanya. Jelajahi kekayaan kosakata Sanskerta dan diksi.</p>
-        <a class="btn" href="kosakata.html">Lihat kosakata</a>
-      </div>
-      <div class="pintu__rak" id="rak" aria-hidden="true"></div>
+    <section class="aula__teks">
+      <h1>Aula Perpustakaan</h1>
+      <p>Setiap kata memiliki tempatnya. Pilih satu buku, dan masuklah ke dalam maknanya.</p>
+      <a class="btn" href="kosakata.html">Lihat kosakata</a>
     </section>
+    <section class="lengkung" aria-label="Rak Mahāvarga">
+      <div id="rak"></div>
+      <div class="pintu pintu--kiri" aria-hidden="true"></div>
+      <div class="pintu pintu--kanan" aria-hidden="true"></div>
+    </section>
+    <p class="plakat" id="plakat" aria-live="polite">Sentuh sebuah buku</p>
   </main>
   <script src="../../assets/js/aula_perpustakaan.js" defer></script>
 </body>
