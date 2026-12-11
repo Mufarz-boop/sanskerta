@@ -41,65 +41,34 @@
     <nav class="nav__menu rv" style="--i:2" id="nav-menu" aria-label="Navigasi utama">
       <a href="beranda.html" aria-current="page">Beranda</a>
       <a href="ensiklopedia.html">Ensiklopedia</a>
-      <a href="ruang_sastra.html">Ruang Sastra</a>
       <a href="kontributor.html">Kontributor</a>
+      <a href="ruang_sastra.html">Ruang Sastra</a>
       <a href="tentang.html">Tentang</a>
     </nav>
   </header>
 
   <main>
-    <!-- Reveal 4–6 — hero -->
-    <section class="hero">
+    <!-- Reveal 4–7 — hero (satu-satunya bagian Beranda) -->
+    <section class="hero" aria-labelledby="hero-judul">
       <p class="eyebrow rv" style="--i:3">Ruang Kosakata Indonesia</p>
-      <h1 class="hero__title rv" style="--i:4">Setiap kata menyimpan <em>sebuah cerita.</em></h1>
+      <h1 class="hero__title rv" id="hero-judul" style="--i:4">Setiap Kata<br>Memiliki <em>Cerita.</em></h1>
       <span class="rule rv" style="--i:5" aria-hidden="true"></span>
       <p class="hero__desc rv" style="--i:5">
         Sebuah ruang untuk mengenal, menelusuri, dan menemukan keindahan kosakata bahasa Indonesia.
-        Temukan beragam kata, makna, serta ungkapan yang dapat memperkaya bahasa
-        dan memberikan warna pada setiap karya sastra.
+        Jelajahi beragam kata, makna, dan ungkapan yang dapat memperkaya bahasa serta memberikan warna
+        pada setiap karya sastra.
       </p>
       <div class="hero__actions rv" style="--i:6">
-        <a class="btn btn--primary" href="ensiklopedia.html">Buka Ensiklopedia</a>
-        <a class="btn btn--ghost" href="ruang_sastra.html">Masuk Ruang Sastra</a>
+        <a class="btn" href="ensiklopedia.html">
+          <span>Jelajahi Ensiklopedia</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-    </section>
-
-    <!-- Reveal 7 — konten utama -->
-    <section class="kata rv" style="--i:7" aria-labelledby="kata-judul">
-      <p class="eyebrow" id="kata-judul">Kata Pilihan</p>
-      <div class="kata__body">
-        <div>
-          <p class="kata__word">Renjana</p>
-          <p class="kata__meta">ren·ja·na &nbsp;•&nbsp; nomina</p>
-        </div>
-        <p class="kata__meaning">Rasa hati yang kuat, seperti rindu, cinta kasih, atau gairah.</p>
-      </div>
-    </section>
-
-    <section class="jelajah rv" style="--i:8" aria-label="Jelajahi SASTRA">
-      <a class="card" href="ensiklopedia.html">
-        <span class="card__no">01</span>
-        <h2 class="card__title">Ensiklopedia</h2>
-        <p>Telusuri kosakata beserta makna, asal-usul, dan contoh penggunaannya.</p>
-        <span class="card__more">Buka &rarr;</span>
-      </a>
-      <a class="card" href="ruang_sastra.html">
-        <span class="card__no">02</span>
-        <h2 class="card__title">Ruang Sastra</h2>
-        <p>Ruang untuk membaca dan menyusun karya yang diperkaya diksi pilihan.</p>
-        <span class="card__more">Buka &rarr;</span>
-      </a>
-      <a class="card" href="kontributor.html">
-        <span class="card__no">03</span>
-        <h2 class="card__title">Kontributor</h2>
-        <p>Kenali orang-orang yang merawat dan memperkaya khazanah kata di SASTRA.</p>
-        <span class="card__more">Buka &rarr;</span>
-      </a>
     </section>
   </main>
 
-  <footer class="footer rv" style="--i:9">
-    <p>&copy; 2026 SASTRA &mdash; sebuah ruang untuk kata.</p>
+  <footer class="footer rv" style="--i:7">
+    <p>&copy; 2026 SASTRA</p>
   </footer>
 
   <script src="../../assets/js/beranda.js"></script>
