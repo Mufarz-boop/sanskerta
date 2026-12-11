@@ -1,85 +1,7 @@
 (function () {
   'use strict';
 
-  /* Isi dengan data asli. Bentuk:
-     { kata, kelas, makna, maha: 'M-001', upa: 'Nama Upavarga', pilihan: true, url: '' } */
-  var ENTRI = [];
-
   var $ = function (id) { return document.getElementById(id); };
-  var q = $('q'), maha = $('maha'), upa = $('upa'), hasil = $('hasil');
-  var bays = document.querySelectorAll('.bay');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lenis = null;
-
-  function el(tag, teks, induk) {
-    var n = document.createElement(tag);
-    n.textContent = teks;
-    induk.appendChild(n);
-    return n;
-  }
-  function kartu(e, induk) {
-    var a = el('article', '', induk);
-    el('h3', e.kata, a);
-    if (e.kelas) el('p', e.kelas, a);
-    el('p', e.makna, a);
-    el('p', maha.querySelector('[value="' + e.maha + '"]').textContent, a);
-    if (e.url) el('a', 'Lihat detail ' + e.kata, a).href = e.url;
-  }
-  function saring() {
-    var kata = q.value.trim().toLowerCase();
-    var cocok = ENTRI.filter(function (e) {
-      return e.kata.toLowerCase().indexOf(kata) > -1 &&
-        (!maha.value || e.maha === maha.value) && (!upa.value || e.upa === upa.value);
-    });
-    bays.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === maha.value)); });
-    hasil.textContent = '';
-    cocok.forEach(function (e) { kartu(e, hasil); });
-    if (cocok.length) return;
-    var nama = maha.value ? maha.selectedOptions[0].textContent : '';
-    el('p', !ENTRI.length
-      ? (nama ? nama + ': Upavarga dan entri kosakata sedang disusun.' : 'Entri kosakata sedang disusun.')
-      : 'Tidak ada kata yang cocok. Ubah kata kunci atau hapus filter.', hasil);
-  }
-  function isiUpa() {
-    var daftar = ENTRI.filter(function (e) { return e.upa && (!maha.value || e.maha === maha.value); })
-      .map(function (e) { return e.upa; })
-      .filter(function (v, i, a) { return a.indexOf(v) === i; });
-    upa.textContent = '';
-    el('option', daftar.length ? 'Semua' : 'Belum tersedia', upa).value = '';
-    daftar.forEach(function (v) { el('option', v, upa).value = v; });
-    upa.disabled = !daftar.length;
-  }
-  function gulir(target) {
-    if (lenis) lenis.scrollTo(target, { offset: -70 });
-    else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  }
-
-  q.addEventListener('input', saring);
-  upa.addEventListener('change', saring);
-  maha.addEventListener('change', function () { isiUpa(); saring(); });
-  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
-  $('form').addEventListener('reset', function () { setTimeout(function () { isiUpa(); saring(); }); });
-  bays.forEach(function (b) {
-    b.addEventListener('click', function () {
-      maha.value = b.dataset.id;
-      isiUpa(); saring(); gulir($('eksplorasi'));
-    });
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.setProperty('--x', (e.clientX - r.left) + 'px');
-      b.style.setProperty('--y', (e.clientY - r.top) + 'px');
-    });
-  });
-  document.querySelector('a[href="#koleksi"]').addEventListener('click', function (e) {
-    e.preventDefault(); gulir($('koleksi'));
-  });
-
-  isiUpa();
-  var pilihan = ENTRI.filter(function (e) { return e.pilihan; });
-  if (pilihan.length) {
-    $('pilihan').textContent = '';
-    pilihan.forEach(function (e) { kartu(e, $('pilihan')); });
-  }
 
   var toggle = $('nav-toggle');
   toggle.addEventListener('click', function () {
@@ -87,40 +9,30 @@
     toggle.setAttribute('aria-expanded', String(buka));
     $('nav-menu').classList.toggle('is-open', buka);
   });
-  function navScroll() { $('nav').classList.toggle('is-scrolled', scrollY > 12); }
-  addEventListener('scroll', navScroll, { passive: true });
-  navScroll();
-
-  var scene = $('spline').dataset.scene;
-  if (scene && innerWidth > 820 && !reduce) {
-    var s = document.createElement('script');
-    s.type = 'module';
-    s.src = 'https://cdn.jsdelivr.net/npm/@splinetool/viewer@1.9.48/build/spline-viewer.js';
-    document.head.appendChild(s);
-    el('spline-viewer', '', $('spline')).setAttribute('url', scene);
+  /* Ilustrasi rak: digambar sekali, tanpa file gambar */
+  var warna = ['#7a2e22', '#d99b50', '#4f6b52', '#e8c9a0', '#2f4858', '#a4532f', '#d9ad66'];
+  var isi = '';
+  function kotak(x, y, l, t, f) {
+    isi += '<rect x="' + x + '" y="' + y + '" width="' + l + '" height="' + t + '" rx="2" fill="' + f + '"/>';
   }
-
-  /* Animasi: tanpa library, halaman tetap utuh */
-  if (reduce) return;
-  if (window.Lenis) {
-    lenis = new window.Lenis();
-    requestAnimationFrame(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); });
+  for (var baris = 0; baris < 4; baris++) {
+    var dasar = 165 + baris * 175, x = 70, i = baris * 3;
+    while (x < 680) {
+      var l = 22 + (i * 7) % 19, t = 92 + (i * 29) % 52;
+      if (i % 13 === 8) {
+        for (var n = 0; n < 3; n++) kotak(x + n * 5, dasar - 22 * (n + 1), 90 - n * 10, 20, warna[(i + n) % 7]);
+        x += 96;
+      } else {
+        kotak(x, dasar - t, l, t, warna[i % 7]);
+        kotak(x, dasar - t + 14, l, 5, '#fff1dc');
+        kotak(x, dasar - 22, l, 5, '#29150e');
+        x += l + 3;
+      }
+      i++;
+    }
+    kotak(0, dasar, 700, 18, '#8a5a36');
   }
-  if (!window.gsap || !window.ScrollTrigger) return;
-  var gsap = window.gsap;
-  gsap.registerPlugin(window.ScrollTrigger);
-  if (lenis) lenis.on('scroll', window.ScrollTrigger.update);
-
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .from('.pintu__bg', { scale: 1.12, opacity: 0, duration: 1.8 })
-    .from('.pintu__lengkung', { scaleY: 0, transformOrigin: 'bottom', duration: 1.2 }, 0.2)
-    .from('.hero__inner > *', { y: 32, opacity: 0, stagger: 0.15, duration: 0.9 }, 0.5);
-  gsap.to('.pintu__bg', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.pintu', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.utils.toArray('.muncul').forEach(function (n) {
-    gsap.from(n, { y: 40, opacity: 0, duration: 1, scrollTrigger: { trigger: n, start: 'top 85%', once: true } });
-  });
-  gsap.set('.galeri li', { y: 48, opacity: 0 });
-  window.ScrollTrigger.batch('.galeri li', { start: 'top 90%', once: true, onEnter: function (batch) {
-    gsap.to(batch, { y: 0, opacity: 1, stagger: 0.09, duration: 0.8 });
-  } });
+  /* tepi krem bergelombang */
+  isi += '<path fill="#fff1dc" d="M0 0H90C170 90 10 190 60 300S150 470 55 560 80 660 120 700H0Z"/>';
+  $('rak').innerHTML = '<svg viewBox="0 0 700 700" preserveAspectRatio="xMinYMid slice">' + isi + '</svg>';
 })();
