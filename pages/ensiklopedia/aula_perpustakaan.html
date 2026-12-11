@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula Perpustakaan — SASTRA</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/ensiklopedia.css">
+  <link rel="stylesheet" href="../../assets/css/aula_perpustakaan.css">
+</head>
+<body class="aula">
+  <header class="nav" id="nav">
+    <a class="brand" href="../landing_page/beranda.html"><span class="brand__name">SASTRA</span></a>
+    <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu"><span></span><span></span><span></span></button>
+    <nav class="nav__menu" id="nav-menu" aria-label="Navigasi utama"><a href="../landing_page/beranda.html">Beranda</a><a href="../landing_page/ensiklopedia.html" aria-current="page">Ensiklopedia</a><a href="../landing_page/kontributor.html">Kontributor</a><a href="../landing_page/ruang_sastra.html">Ruang Sastra</a><a href="../landing_page/tentang.html">Tentang</a></nav>
+  </header>
+
+  <main>
+    <section class="hero pintu">
+      <div class="pintu__bg" aria-hidden="true"></div>
+      <div class="pintu__cahaya" aria-hidden="true"></div>
+      <div class="pintu__lengkung" aria-hidden="true"></div>
+      <!-- Isi data-scene dengan URL .splinecode milikmu untuk menampilkan objek 3D -->
+      <div class="pintu__spline" id="spline" data-scene=""></div>
+      <div class="hero__inner">
+        <p class="eyebrow">THE GRAND LIBRARY</p>
+        <h1 class="hero__title">Setiap Kata Memiliki Tempatnya. <em>Setiap Makna Memiliki Ceritanya.</em></h1>
+        <p class="hero__desc">Jelajahi kekayaan kosakata bahasa Indonesia melalui kumpulan kata, istilah, dan ungkapan yang menyimpan keindahan serta kedalaman makna.</p>
+        <div class="hero__actions"><a class="btn" href="#koleksi">Mulai menjelajahi</a></div>
+      </div>
+    </section>
+
+    <section class="section section--void pengantar muncul">
+      <p>Di antara begitu banyak kata yang hidup dalam bahasa Indonesia, selalu ada makna yang menunggu untuk ditemukan. Aula ini menjadi tempat untuk menelusuri, memahami, dan mengenali kembali kekayaan bahasa kita.</p>
+    </section>
+
+    <section class="section section--cocoa" id="koleksi">
+      <header class="section__head muncul"><h2 class="title">Dua puluh Mahāvarga</h2><p class="section__desc">Pilih satu ceruk untuk menelusuri isinya.</p></header>
+      <ol class="galeri">
+        <li><button type="button" class="bay" data-id="M-001"><span class="bay__num" aria-hidden="true">I</span><span class="bay__kode">M-001</span><span class="bay__nama">Alam dan Lingkungan</span><span class="bay__desk">Kata-kata yang berkaitan dengan alam, unsur-unsurnya, dan lingkungan tempat makhluk hidup berada.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-002"><span class="bay__num" aria-hidden="true">II</span><span class="bay__kode">M-002</span><span class="bay__nama">Makhluk Hidup</span><span class="bay__desk">Kosakata mengenai ragam makhluk hidup di sekitar manusia.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-003"><span class="bay__num" aria-hidden="true">III</span><span class="bay__kode">M-003</span><span class="bay__nama">Tubuh dan Anatomi</span><span class="bay__desk">Kata untuk menyebut bagian-bagian tubuh dan susunannya.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-004"><span class="bay__num" aria-hidden="true">IV</span><span class="bay__kode">M-004</span><span class="bay__nama">Pikiran dan Kejiwaan</span><span class="bay__desk">Kosakata tentang cara berpikir, kesadaran, dan keadaan batin.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-005"><span class="bay__num" aria-hidden="true">V</span><span class="bay__kode">M-005</span><span class="bay__nama">Perasaan dan Emosi</span><span class="bay__desk">Kata-kata untuk menyebut rasa dan gejolak batin.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-006"><span class="bay__num" aria-hidden="true">VI</span><span class="bay__kode">M-006</span><span class="bay__nama">Masyarakat dan Hubungan Sosial</span><span class="bay__desk">Kosakata mengenai kehidupan bersama dan hubungan antarmanusia.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-007"><span class="bay__num" aria-hidden="true">VII</span><span class="bay__kode">M-007</span><span class="bay__nama">Keluarga dan Kekerabatan</span><span class="bay__desk">Kata-kata yang menamai ikatan dalam keluarga dan kerabat.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-008"><span class="bay__num" aria-hidden="true">VIII</span><span class="bay__kode">M-008</span><span class="bay__nama">Manusia dan Identitas</span><span class="bay__desk">Kosakata tentang diri manusia dan jati dirinya.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-009"><span class="bay__num" aria-hidden="true">IX</span><span class="bay__kode">M-009</span><span class="bay__nama">Agama, Kepercayan, dan Moralitas</span><span class="bay__desk">Kata-kata yang bertalian dengan keyakinan, ajaran, dan nilai moral.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-010"><span class="bay__num" aria-hidden="true">X</span><span class="bay__kode">M-010</span><span class="bay__nama">Pengetahuan dan Pendidikan</span><span class="bay__desk">Kosakata mengenai ilmu, belajar, dan pengajaran.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-011"><span class="bay__num" aria-hidden="true">XI</span><span class="bay__kode">M-011</span><span class="bay__nama">Seni dan Kebudayaan</span><span class="bay__desk">Kata-kata dari dunia seni dan kebudayaan.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-012"><span class="bay__num" aria-hidden="true">XII</span><span class="bay__kode">M-012</span><span class="bay__nama">Bahasa dan Komunikasi</span><span class="bay__desk">Kosakata tentang bahasa itu sendiri dan cara manusia berkomunikasi.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-013"><span class="bay__num" aria-hidden="true">XIII</span><span class="bay__kode">M-013</span><span class="bay__nama">Waktu dan Periode</span><span class="bay__desk">Kata-kata penanda waktu dan rentang masa.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-014"><span class="bay__num" aria-hidden="true">XIV</span><span class="bay__kode">M-014</span><span class="bay__nama">Tempat dan Geografi</span><span class="bay__desk">Kosakata mengenai tempat, wilayah, dan bentang bumi.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-015"><span class="bay__num" aria-hidden="true">XV</span><span class="bay__kode">M-015</span><span class="bay__nama">Benda dan Material</span><span class="bay__desk">Kata untuk menyebut benda dan bahan pembentuknya.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-016"><span class="bay__num" aria-hidden="true">XVI</span><span class="bay__kode">M-016</span><span class="bay__nama">Tindakan dan Aktivitas</span><span class="bay__desk">Kosakata tentang perbuatan dan kegiatan manusia.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-017"><span class="bay__num" aria-hidden="true">XVII</span><span class="bay__kode">M-017</span><span class="bay__nama">Bilangan dan Kuantitas</span><span class="bay__desk">Kata-kata yang menyatakan bilangan, jumlah, dan ukuran.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-018"><span class="bay__num" aria-hidden="true">XVIII</span><span class="bay__kode">M-018</span><span class="bay__nama">Sifat dan Karakteristik</span><span class="bay__desk">Kosakata untuk menggambarkan sifat dan ciri.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-019"><span class="bay__num" aria-hidden="true">XIX</span><span class="bay__kode">M-019</span><span class="bay__nama">Hubungan dan Keterkaitan</span><span class="bay__desk">Kata-kata yang menyatakan pertalian antara satu hal dan hal lainnya.</span></button></li>
+        <li><button type="button" class="bay" data-id="M-020"><span class="bay__num" aria-hidden="true">XX</span><span class="bay__kode">M-020</span><span class="bay__nama">Konsep dan Filosofi</span><span class="bay__desk">Kosakata tentang gagasan abstrak dan pemikiran mendasar.</span></button></li>
+      </ol>
+    </section>
+
+    <section class="section section--void" id="eksplorasi">
+      <header class="section__head muncul"><h2 class="title">Eksplorasi kosakata</h2></header>
+      <form class="cari" id="form" role="search">
+        <label>Kata<input id="q" type="search" placeholder="Ketik kata…" autocomplete="off"></label>
+        <label>Mahāvarga<select id="maha"><option value="">Semua</option><option value="M-001">Alam dan Lingkungan</option><option value="M-002">Makhluk Hidup</option><option value="M-003">Tubuh dan Anatomi</option><option value="M-004">Pikiran dan Kejiwaan</option><option value="M-005">Perasaan dan Emosi</option><option value="M-006">Masyarakat dan Hubungan Sosial</option><option value="M-007">Keluarga dan Kekerabatan</option><option value="M-008">Manusia dan Identitas</option><option value="M-009">Agama, Kepercayan, dan Moralitas</option><option value="M-010">Pengetahuan dan Pendidikan</option><option value="M-011">Seni dan Kebudayaan</option><option value="M-012">Bahasa dan Komunikasi</option><option value="M-013">Waktu dan Periode</option><option value="M-014">Tempat dan Geografi</option><option value="M-015">Benda dan Material</option><option value="M-016">Tindakan dan Aktivitas</option><option value="M-017">Bilangan dan Kuantitas</option><option value="M-018">Sifat dan Karakteristik</option><option value="M-019">Hubungan dan Keterkaitan</option><option value="M-020">Konsep dan Filosofi</option></select></label>
+        <label>Upavarga<select id="upa" disabled><option value="">Belum tersedia</option></select></label>
+        <button type="reset">Hapus filter</button>
+      </form>
+      <div class="hasil" id="hasil" aria-live="polite"><p>Entri kosakata sedang disusun.</p></div>
+    </section>
+
+    <section class="section section--cocoa muncul">
+      <header class="section__head"><h2 class="title">Koleksi pilihan</h2></header>
+      <div class="hasil" id="pilihan"><p>Belum ada kata pilihan. Rak ini akan terisi setelah entri pertama dikatalogkan.</p></div>
+    </section>
+
+    <section class="section section--void filosofi muncul">
+      <blockquote>Sebuah kata tidak pernah benar-benar diam; ia menunggu seseorang memakainya dengan sungguh-sungguh.</blockquote>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__about"><a class="brand" href="../landing_page/beranda.html"><span class="brand__name">SASTRA</span></a><p>Ruang digital untuk mengenal, menelusuri, dan menemukan kekayaan kosakata bahasa Indonesia.</p></div>
+      <nav class="footer__nav" aria-label="Navigasi footer"><a href="../landing_page/beranda.html">Beranda</a><a href="../landing_page/ensiklopedia.html" aria-current="page">Ensiklopedia</a><a href="../landing_page/kontributor.html">Kontributor</a><a href="../landing_page/ruang_sastra.html">Ruang Sastra</a><a href="../landing_page/tentang.html">Tentang</a></nav>
+    </div>
+    <p class="footer__copy">&copy; 2026 SASTRA</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="../../assets/js/aula_perpustakaan.js" defer></script>
+</body>
+</html>
