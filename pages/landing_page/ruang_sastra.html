@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Sastra</title>
+  <meta name="description" content="Ruang Sastra adalah ruang apresiasi karya tulis di SASTRA: tempat menikmati puisi, prosa, cerpen, esai, monolog, dan catatan yang lahir dari imajinasi, pengalaman, dan perasaan.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon/favicon.svg">
+
+  <!-- Harus sinkron & paling awal: memasang kelas html.js / html.from-gateway sebelum paint -->
+  <script src="../../assets/js/handoff.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/ruang_sastra.css">
+</head>
+<body>
+  <!-- Layar putih sisa kilatan Gateway; hanya aktif bila datang dari Gateway -->
+  <div class="handoff" aria-hidden="true"></div>
+
+  <!-- A. NAVBAR -->
+  <header class="nav" id="nav">
+    <a class="brand rv" style="--i:0" href="beranda.html" aria-label="SASTRA — Beranda">
+      <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 21V11a8 8 0 0 1 16 0v10M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"/>
+      </svg>
+      <span class="brand__name">SASTRA</span>
+    </a>
+
+    <button class="nav__toggle rv" style="--i:1" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu rv" style="--i:1" id="nav-menu" aria-label="Navigasi utama">
+      <a href="beranda.html">Beranda</a>
+      <a href="ensiklopedia.html">Ensiklopedia</a>
+      <a href="kontributor.html">Kontributor</a>
+      <a href="ruang_sastra.html" aria-current="page">Ruang Sastra</a>
+      <a href="tentang.html">Tentang</a>
+    </nav>
+  </header>
+
+  <main id="konten">
+
+    <!-- B. HERO -->
+    <section class="hero" aria-labelledby="hero-judul">
+      <div class="hero__bg rv" style="--i:0" aria-hidden="true"></div>
+      <span class="hero__quote rv" style="--i:2" aria-hidden="true">&ldquo;</span>
+
+      <div class="hero__inner">
+        <p class="eyebrow rv" style="--i:2">Sebuah Ruang untuk Kata dan Rasa</p>
+        <h1 class="hero__title rv" id="hero-judul" style="--i:3">Sebab, Tidak Semua yang Dirasa <em>Dapat Diucapkan.</em></h1>
+        <span class="rule rv" style="--i:4" aria-hidden="true"></span>
+        <p class="hero__desc rv" style="--i:4">
+          Di antara kata-kata yang ditemukan dan perasaan yang sulit dijelaskan, selalu ada ruang bagi sebuah
+          tulisan untuk bercerita. Selamat datang di Ruang Sastra.
+        </p>
+        <div class="hero__actions rv" style="--i:5">
+          <a class="btn" href="#karya">
+            <span>Jelajahi Karya</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="link-quiet" href="#tentang">Tentang Ruang Sastra</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. TENTANG RUANG SASTRA (halaman kertas) -->
+    <section class="paper" id="tentang" aria-labelledby="tentang-judul">
+      <div class="paper__grid">
+        <header class="paper__head sr">
+          <p class="eyebrow eyebrow--ink">Tentang Ruang Sastra</p>
+          <h2 class="paper__title" id="tentang-judul">Lebih dari Sekadar <em>Rangkaian Kata.</em></h2>
+        </header>
+        <div class="paper__body">
+          <p class="paper__lead sr">Ruang Sastra merupakan tempat untuk menikmati berbagai bentuk karya tulis yang lahir dari imajinasi, pengalaman, pemikiran, dan perasaan manusia.</p>
+          <p class="sr">Di sini, kata-kata tidak hanya disusun untuk menyampaikan sesuatu, tetapi juga untuk menghadirkan suasana, membangun makna, dan meninggalkan kesan bagi pembacanya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. KATEGORI KARYA (daftar isi majalah) -->
+    <section class="section section--void" id="kategori" aria-labelledby="kategori-judul">
+      <header class="section__head sr">
+        <p class="eyebrow">Daftar Isi</p>
+        <h2 class="title" id="kategori-judul">Enam Bentuk Karya.</h2>
+      </header>
+
+      <div class="isi">
+        <article class="isi__item isi__item--puisi sr">
+          <span class="isi__rom" aria-hidden="true">I</span>
+          <h3 class="isi__name">Puisi</h3>
+          <p class="isi__desc">Karya yang mengolah kata, irama, imaji, dan perasaan.</p>
+          <span class="isi__baris" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </article>
+        <article class="isi__item isi__item--prosa sr">
+          <span class="isi__rom" aria-hidden="true">II</span>
+          <h3 class="isi__name">Prosa</h3>
+          <p class="isi__desc">Karya naratif yang menyampaikan cerita, pengalaman, dan pemikiran.</p>
+        </article>
+        <article class="isi__item isi__item--cerpen sr">
+          <span class="isi__rom" aria-hidden="true">III</span>
+          <h3 class="isi__name">Cerpen</h3>
+          <p class="isi__desc">Cerita pendek dengan ruang narasi yang lebih ringkas.</p>
+        </article>
+        <article class="isi__item isi__item--esai sr">
+          <span class="isi__rom" aria-hidden="true">IV</span>
+          <h3 class="isi__name">Esai</h3>
+          <p class="isi__desc">Tulisan yang mengembangkan gagasan, pandangan, dan refleksi.</p>
+        </article>
+        <article class="isi__item isi__item--monolog sr">
+          <span class="isi__rom" aria-hidden="true">V</span>
+          <h3 class="isi__name">Monolog</h3>
+          <p class="isi__desc">Tulisan yang menyampaikan pemikiran atau percakapan batin seorang tokoh.</p>
+        </article>
+        <article class="isi__item isi__item--catatan sr">
+          <span class="isi__rom" aria-hidden="true">VI</span>
+          <h3 class="isi__name">Catatan</h3>
+          <p class="isi__desc">Tulisan personal yang berisi pengamatan, pengalaman, atau renungan.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- E. KARYA PILIHAN (empty state editorial: belum ada data karya) -->
+    <section class="section section--cocoa" id="karya" aria-labelledby="karya-judul">
+      <header class="section__head sr">
+        <p class="eyebrow">Karya Pilihan</p>
+        <h2 class="title" id="karya-judul">Dari Mereka, Untuk Para Pembaca.</h2>
+        <p class="section__desc">Setiap tulisan memiliki dunianya sendiri. Temukan cerita, pemikiran, dan perasaan yang dituangkan melalui kata-kata.</p>
+      </header>
+
+      <div class="naskah sr">
+        <div class="naskah__halaman" aria-hidden="true">
+          <span class="naskah__garis naskah__garis--judul"></span>
+          <span class="naskah__garis naskah__garis--penulis"></span>
+          <span class="naskah__garis"></span>
+          <span class="naskah__garis"></span>
+          <span class="naskah__garis naskah__garis--pendek"></span>
+        </div>
+        <div class="naskah__teks">
+          <h3 class="naskah__judul">Halaman ini masih menunggu tulisan pertamanya.</h3>
+          <p>Belum ada karya yang dipilih untuk ditampilkan. Ketika karya tersedia, judul, nama penulis, kategori, dan kutipan pengantarnya akan hadir di sini, lengkap dengan tautan untuk membacanya.</p>
+          <ul class="naskah__unsur" aria-label="Informasi yang akan tampil pada setiap karya pilihan">
+            <li>Judul karya</li>
+            <li>Nama penulis</li>
+            <li>Kategori</li>
+            <li>Kutipan pengantar</li>
+            <li>Tautan baca</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. MENGAPA MENULIS? -->
+    <section class="hening" aria-labelledby="menulis-judul">
+      <div class="hening__inner">
+        <header class="sr">
+          <p class="eyebrow eyebrow--center">Mengapa Menulis?</p>
+          <h2 class="hening__title" id="menulis-judul">Setiap Orang Memiliki Sesuatu <em>untuk Diceritakan.</em></h2>
+          <span class="rule rule--center" aria-hidden="true"></span>
+        </header>
+        <p class="hening__text sr">Menulis merupakan salah satu cara manusia memahami dunia dan dirinya sendiri. Ada pengalaman yang ingin dikenang, pemikiran yang ingin dibagikan, serta perasaan yang mungkin lebih mudah disampaikan melalui tulisan.</p>
+        <p class="hening__pull sr">Ruang Sastra hadir untuk memberikan tempat bagi berbagai bentuk ekspresi tersebut.</p>
+      </div>
+    </section>
+
+    <!-- G. CTA PENUTUP -->
+    <section class="closing" aria-labelledby="penutup-judul">
+      <div class="closing__inner sr">
+        <h2 class="closing__title" id="penutup-judul">Biarkan Kata-Kata <em>Menemukan Pembacanya.</em></h2>
+        <span class="rule rule--center" aria-hidden="true"></span>
+        <p class="closing__desc">Sebab, sebuah tulisan tidak selalu membutuhkan banyak hal. Terkadang, ia hanya membutuhkan seseorang yang bersedia membacanya.</p>
+        <a class="btn" href="beranda.html">
+          <svg class="btn__arrow btn__arrow--back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- H. FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__about">
+        <a class="brand" href="beranda.html" aria-label="SASTRA — Beranda">
+          <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 21V11a8 8 0 0 1 16 0v10M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"/>
+          </svg>
+          <span class="brand__name">SASTRA</span>
+        </a>
+        <p>Ruang digital untuk mengenal, menelusuri, dan menemukan kekayaan kosakata bahasa Indonesia.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Navigasi footer">
+        <a href="beranda.html">Beranda</a>
+        <a href="ensiklopedia.html">Ensiklopedia</a>
+        <a href="kontributor.html">Kontributor</a>
+        <a href="ruang_sastra.html" aria-current="page">Ruang Sastra</a>
+        <a href="tentang.html">Tentang</a>
+      </nav>
+    </div>
+    <p class="footer__copy">&copy; 2026 SASTRA</p>
+  </footer>
+
+  <script src="../../assets/js/ruang_sastra.js"></script>
+</body>
+</html>
