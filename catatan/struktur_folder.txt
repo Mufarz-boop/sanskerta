@@ -1,9 +1,9 @@
 sastra/
     assets/
         css/
+            beranda.css
             error.css
             index.css
-            landing_page.css
         font/
         icon/
             favicon.svg
@@ -11,7 +11,7 @@ sastra/
             gateway_background.png
             lanskap-malam.svg
         js/
-            about.js
+            beranda.js
             index.js
     catatan/
         struktur_folder.txt
