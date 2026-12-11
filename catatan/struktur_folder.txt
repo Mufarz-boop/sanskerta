@@ -27,6 +27,7 @@ sastra/
         struktur_folder.txt
     pages/
         ensiklopedia/
+            aula_perpustakaan.html
         error/
             403.html
             404.html
