@@ -2,6 +2,10 @@ sastra/
     assets/
         css/
             beranda.css
+            ensiklopedia.css
+            kontributor.css
+            ruang_sastra.css
+            tentang.css
             error.css
             index.css
             tokens.css
@@ -13,6 +17,10 @@ sastra/
             lanskap-malam.svg
         js/
             beranda.js
+            ensiklopedia.js
+            kontributor.js
+            ruang_sastra.js
+            tentang.js
             handoff.js
             index.js
     catatan/
