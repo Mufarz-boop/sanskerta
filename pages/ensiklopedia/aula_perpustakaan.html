@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula Perpustakaan — SASTRA</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/ensiklopedia.css">
+  <link rel="stylesheet" href="../../assets/css/aula_perpustakaan.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="../landing_page/beranda.html"><span class="brand__name">SASTRA</span></a>
+    <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu"><span></span><span></span><span></span></button>
+    <nav class="nav__menu" id="nav-menu" aria-label="Navigasi utama">
+      <a href="../landing_page/beranda.html">Beranda</a>
+      <a href="../landing_page/ensiklopedia.html" aria-current="page">Ensiklopedia</a>
+      <a href="../landing_page/kontributor.html">Kontributor</a>
+      <a href="../landing_page/ruang_sastra.html">Ruang Sastra</a>
+      <a href="../landing_page/tentang.html">Tentang</a>
+    </nav>
+  </header>
+
+  <main class="aula">
+    <header class="aula__head">
+      <div>
+        <h1>Aula Perpustakaan</h1>
+        <p>Dua puluh Mahāvarga tersusun di rak. Pilih satu buku untuk membuka katalognya.</p>
+      </div>
+      <input class="aula__cari" id="cari" type="search" placeholder="Cari Mahāvarga atau kode…" aria-label="Cari Mahāvarga">
+    </header>
+
+    <div class="aula__isi">
+      <div class="rak" id="rak"></div>
+      <aside class="katalog" aria-live="polite">
+        <p class="katalog__kode" id="kode"></p>
+        <h2 id="nama"></h2>
+        <p id="desk"></p>
+        <p class="katalog__status">Upavarga dan entri kosakata sedang disusun.</p>
+      </aside>
+    </div>
+    <p id="kosong" hidden>Tidak ada Mahāvarga yang cocok. Coba kata lain.</p>
+  </main>
+
+  <script src="../../assets/js/aula_perpustakaan.js"></script>
+</body>
+</html>

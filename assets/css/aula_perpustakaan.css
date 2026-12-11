@@ -1,0 +1,37 @@
+.aula { min-height: 100vh; padding: 130px var(--gutter) 60px; }
+.aula__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+.aula h1 { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; color: var(--literary-ivory); }
+.aula__cari {
+  width: min(340px, 100%); padding: 13px 4px; font: inherit; color: var(--literary-ivory);
+  background: transparent; border: 0; border-bottom: 1px solid var(--antique-gold);
+}
+.aula__isi { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+
+/* Rak: tiap baris punya papan sendiri */
+.rak { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 6px; }
+.buku {
+  height: 280px; flex: 1 0 54px; max-width: 72px; margin-bottom: 28px; padding: 16px 6px;
+  display: flex; align-items: center; justify-content: space-between; flex-direction: column;
+  font: 600 0.92rem var(--font-serif); color: var(--literary-ivory); cursor: pointer;
+  background: var(--deep-cocoa); border: 1px solid rgba(217, 173, 102, 0.35); border-radius: 3px 3px 0 0;
+  box-shadow: 0 8px 0 -1px var(--antique-gold);
+  transition: transform 0.3s var(--ease-cine), background-color 0.3s;
+}
+.buku:nth-child(3n) { height: 262px; background: var(--midnight-brown); }
+.buku:nth-child(4n) { height: 294px; background: #3d2016; }
+.buku span { writing-mode: vertical-rl; }
+.buku small { font: 500 0.65rem var(--font-sans); color: var(--antique-gold); }
+.buku:hover { transform: translateY(-8px); }
+.buku[aria-pressed="true"] { transform: translateY(-14px); background: var(--warm-amber); color: var(--midnight-brown); }
+.buku[aria-pressed="true"] small { color: inherit; }
+.buku[hidden] { display: none; }
+
+.katalog { position: sticky; top: 110px; padding: 32px; background: var(--literary-ivory); color: var(--midnight-brown); border-radius: 4px; }
+.katalog h2 { margin: 8px 0 16px; font-family: var(--font-serif); font-size: 1.8rem; line-height: 1.25; }
+.katalog__kode { font-weight: 600; }
+.katalog__status { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(41, 21, 14, 0.25); font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .aula__isi { grid-template-columns: 1fr; }
+  .katalog { order: -1; top: 80px; z-index: 2; padding: 20px; }
+}
