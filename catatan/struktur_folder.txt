@@ -1,4 +1,4 @@
-sanskerta/
+sastra/
     assets/
         css/
             error.css
