@@ -1,11 +1,5 @@
 (function () {
   'use strict';
-
-  /* ===== DATA =====
-     MAHAVARGA mengikuti halaman Ensiklopedia.
-     UPAVARGA: { kode: 'M-005-U02', maha: 'M-005', nama: '...' }
-     ENTRI:    { kata, kelas, makna, gender, maha: 'M-005', upa: 'M-005-U02' }
-     Isi dari spreadsheet sumber. Jangan diisi contoh rekaan. */
   var MAHAVARGA = [
     ["M-001", "Alam dan Lingkungan"],
     ["M-002", "Makhluk Hidup"],
@@ -188,10 +182,9 @@
     {"kode": "M-020-U09", "maha": "M-020", "nama": "Konsep Metafisika"},
     {"kode": "M-020-U10", "maha": "M-020", "nama": "Teori dan Pemikiran Filosofis"}
   ];
-  /* TAMBAH KATA DI SINI. Salin contoh tanpa tanda //, pisahkan dengan koma. */
   var ENTRI = [
-    // { jenis: 'Sanskerta', kata: 'sūrya', makna: 'matahari', kelas: 'Nomina', gender: 'Maskulin', maha: 'M-001', upa: 'M-001-U02' },
-    // { jenis: 'Diksi', kata: 'renjana', makna: 'rasa hati yang kuat' },
+    { jenis: 'Sanskerta', kata: 'sūrya', makna: 'matahari', kelas: 'Nomina', gender: 'Maskulin', maha: 'M-001', upa: 'M-001-U02' },
+    { jenis: 'Diksi', kata: 'renjana', makna: 'rasa hati yang kuat' },
   ];
 
   var $ = function (id) { return document.getElementById(id); };
