@@ -195,7 +195,11 @@
   ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var q = $('q'), maha = $('maha'), upa = $('upa'), kelas = $('kelas');
+  var WARNA = ['#6e4a96', '#b8517a', '#a9605b', '#a85d1c', '#35706f', '#4a5cab', '#735a93'];
+  var mode = 'kategori', maha = '', upa = '';
+  var namaMaha = {}, namaUpa = {};
+  MAHAVARGA.forEach(function (m) { namaMaha[m[0]] = m[1]; });
+  UPAVARGA.forEach(function (u) { namaUpa[u.kode] = u.nama; });
 
   function el(tag, teks, induk) {
     var n = document.createElement(tag);
@@ -203,110 +207,97 @@
     induk.appendChild(n);
     return n;
   }
-  function pilihan(select, daftar, semua) {
-    select.textContent = '';
-    el('option', daftar.length ? semua : 'Belum tersedia', select).value = '';
-    daftar.forEach(function (d) { el('option', d[1], select).value = d[0]; });
-    select.disabled = !daftar.length;
+  function kodeMaha(e) { return e.maha || (e.upa || '').slice(0, 5); }
+
+  function tampil() {
+    var cari = mode === 'cari';
+    var kata = $('q').value.trim().toLocaleLowerCase('id');
+    var cocok = ENTRI.filter(function (e) {
+      if (!cari) return maha && kodeMaha(e) === maha && (!upa || e.upa === upa);
+      return (e.kata + ' ' + (e.makna || '')).toLocaleLowerCase('id').indexOf(kata) > -1 &&
+        (!$('jenis').value || e.jenis === $('jenis').value) &&
+        (!$('kelas').value || e.kelas === $('kelas').value);
+    }).sort(function (a, b) { return a.kata.localeCompare(b.kata, 'id'); });
+
+    $('posisi').textContent = cari ? 'Hasil pencarian' : maha ? namaUpa[upa] || namaMaha[maha] : 'Pilih satu buku di rak';
+    $('jumlah').textContent = cocok.length ? cocok.length + ' kata'
+      : !cari && !maha ? 'Kata di dalamnya akan muncul di sini.'
+      : !ENTRI.length ? 'Belum ada kata. Tambahkan di kosakata.js.'
+      : cari ? 'Kata belum ditemukan. Periksa ejaan atau ubah filter.' : 'Kategori ini belum memiliki kata.';
+    $('daftar').textContent = '';
+    cocok.forEach(function (e) {
+      var b = el('button', '', el('li', '', $('daftar')));
+      b.type = 'button';
+      el('strong', e.kata, b);
+      el('small', [e.jenis, e.kelas, e.gender].filter(Boolean).join(', '), b);
+      el('span', e.makna || '', b);
+      b.onclick = function () { buka(e); };
+    });
   }
-  function label(kode) {
-    var m = MAHAVARGA.filter(function (x) { return x[0] === kode; })[0];
-    var u = UPAVARGA.filter(function (x) { return x.kode === kode; })[0];
-    return m ? m[0] + ' — ' + m[1] : u ? u.kode + ' — ' + u.nama : kode;
-  }
-  function isiUpa() {
-    pilihan(upa, UPAVARGA.filter(function (u) { return !maha.value || u.maha === maha.value; })
-      .map(function (u) { return [u.kode, u.kode + ' — ' + u.nama]; }), 'Semua Upavarga');
-  }
-  function pesan(judul, isi) {
-    var k = $('kosong');
-    k.textContent = '';
-    el('h2', judul, k);
-    el('p', isi, k);
-    k.hidden = false;
-  }
+
   function buka(e) {
     $('d-kata').textContent = e.kata;
     $('d-makna').textContent = e.makna || '';
-    var info = $('d-info');
-    info.textContent = '';
-    [['Kelas kata', e.kelas], ['Mahāvarga', e.maha && label(e.maha)],
-     ['Upavarga', e.upa && label(e.upa)], ['Gender gramatikal', e.gender]].forEach(function (b) {
-      if (b[1]) { el('dt', b[0], info); el('dd', b[1], info); }
+    $('d-info').textContent = '';
+    [['Jenis', e.jenis], ['Kelas kata', e.kelas], ['Gender', e.gender],
+     ['Mahāvarga', namaMaha[kodeMaha(e)]], ['Upavarga', namaUpa[e.upa]]].forEach(function (b) {
+      if (b[1]) { el('dt', b[0], $('d-info')); el('dd', b[1], $('d-info')); }
     });
     $('detail').showModal();
   }
-  function tampil() {
-    var kata = q.value.trim().toLocaleLowerCase('id');
-    var cocok = ENTRI.filter(function (e) {
-      return (e.kata + ' ' + (e.makna || '')).toLocaleLowerCase('id').indexOf(kata) > -1 &&
-        (!$('jenis').value || e.jenis === $('jenis').value) &&
-        (!maha.value || e.maha === maha.value) &&
-        (!upa.value || e.upa === upa.value) &&
-        (!kelas.value || e.kelas === kelas.value);
-    }).sort(function (a, b) { return a.kata.localeCompare(b.kata, 'id'); });
 
-    $('posisi').textContent = maha.value
-      ? 'Mahāvarga: ' + label(maha.value) + (upa.value ? ' · Upavarga: ' + label(upa.value) : '')
-      : 'Seluruh koleksi';
-    $('jumlah').textContent = cocok.length ? cocok.length + ' kata' : '';
-    $('daftar').textContent = '';
-    $('kosong').hidden = true;
-
-    cocok.forEach(function (e, i) {
-      var li = el('li', '', $('daftar'));
-      li.style.setProperty('--i', Math.min(i, 10));
-      var b = el('button', '', li);
+  function tandai(wadah, nilai) {
+    Array.prototype.forEach.call($(wadah).children, function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.k === nilai));
+    });
+  }
+  function isiUpa() {
+    $('upa').textContent = '';
+    if (!maha) return;
+    [{ kode: '', nama: 'Semua' }].concat(UPAVARGA.filter(function (u) { return u.maha === maha; })).forEach(function (u) {
+      var b = el('button', u.nama, $('upa'));
       b.type = 'button';
-      el('strong', e.kata, b);
-      var meta = [e.kelas, e.gender, e.maha, e.upa].filter(Boolean).join(' · ');
-      if (meta) el('small', meta, b);
-      if (e.makna) el('span', e.makna, b);
-      b.addEventListener('click', function () { buka(e); });
+      b.dataset.k = u.kode;
+      b.onclick = function () { upa = u.kode; tandai('upa', upa); tampil(); };
     });
-    if (cocok.length) return;
-
-    var adaDiKategori = ENTRI.some(function (e) {
-      return (!maha.value || e.maha === maha.value) && (!upa.value || e.upa === upa.value);
-    });
-    if (!ENTRI.length) pesan('Koleksi kata untuk bagian ini belum tersedia.', 'Ruang ini sedang menunggu kata-kata untuk mengisinya.');
-    else if (!adaDiKategori) pesan('Kategori ini belum memiliki kosakata.', 'Pilih kategori lain atau atur ulang filter.');
-    else pesan('Kata belum ditemukan.', 'Periksa ejaan atau atur ulang filter.');
+    tandai('upa', upa);
   }
 
-  var toggle = $('toggle');
-  toggle.addEventListener('click', function () {
-    var open = $('menu').classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(open));
+  MAHAVARGA.forEach(function (m, i) {
+    var b = el('button', m[1], $('rak'));
+    b.type = 'button';
+    b.title = m[1];
+    b.dataset.k = m[0];
+    b.style.backgroundColor = WARNA[i % WARNA.length];
+    b.style.height = 210 + (i * 37) % 60 + 'px';
+    b.onclick = function () { maha = m[0]; upa = ''; tandai('rak', maha); isiUpa(); tampil(); };
   });
 
-  try {
-    pilihan(maha, MAHAVARGA.map(function (m) { return [m[0], m[0] + ' — ' + m[1]]; }), 'Semua Mahāvarga');
-    var p = new URLSearchParams(location.search);
-    var u = UPAVARGA.filter(function (x) { return x.kode === p.get('upavarga'); })[0];
-    var m = u ? u.maha : p.get('mahavarga');
-    maha.value = MAHAVARGA.some(function (x) { return x[0] === m; }) ? m : '';
-    isiUpa();
-    if (u) upa.value = u.kode;
-    pilihan(kelas, ENTRI.map(function (e) { return e.kelas; })
-      .filter(function (v, i, a) { return v && a.indexOf(v) === i; })
-      .map(function (v) { return [v, v]; }), 'Semua kelas');
-    tampil();
-
-    q.addEventListener('input', tampil);
-    $('jenis').addEventListener('change', tampil);
-    upa.addEventListener('change', tampil);
-    kelas.addEventListener('change', tampil);
-    maha.addEventListener('change', function () { isiUpa(); tampil(); });
-    $('form').addEventListener('submit', function (e) { e.preventDefault(); });
-    $('form').addEventListener('reset', function (e) {
-      e.preventDefault();
-      q.value = maha.value = kelas.value = $('jenis').value = '';
-      isiUpa();
+  Array.prototype.forEach.call($('mode').children, function (b) {
+    b.onclick = function () {
+      mode = b.dataset.mode;
+      Array.prototype.forEach.call($('mode').children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('m-kategori').hidden = mode !== 'kategori';
+      $('m-cari').hidden = mode !== 'cari';
       tampil();
-    });
-  } catch (err) {
-    console.error(err);
-    pesan('Data gagal dimuat.', 'Muat ulang halaman. Kalau masih gagal, periksa format data di kosakata.js.');
-  }
+    };
+  });
+
+  el('option', 'Semua kelas', $('kelas')).value = '';
+  ENTRI.map(function (e) { return e.kelas; })
+    .filter(function (v, i, a) { return v && a.indexOf(v) === i; })
+    .forEach(function (v) { el('option', v, $('kelas')); });
+  $('q').oninput = $('jenis').onchange = $('kelas').onchange = tampil;
+  $('m-cari').onsubmit = function (e) { e.preventDefault(); };
+  $('toggle').onclick = function () {
+    this.setAttribute('aria-expanded', String($('menu').classList.toggle('is-open')));
+  };
+
+  // Tautan dari halaman Ensiklopedia: ?mahavarga=M-001 atau ?upavarga=M-001-U01
+  var p = new URLSearchParams(location.search);
+  upa = namaUpa[p.get('upavarga')] ? p.get('upavarga') : '';
+  maha = upa.slice(0, 5) || (namaMaha[p.get('mahavarga')] ? p.get('mahavarga') : '');
+  tandai('rak', maha);
+  isiUpa();
+  tampil();
 })();
