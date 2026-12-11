@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda</title>
+  <meta name="description" content="SASTRA — ruang untuk mengenal, menelusuri, dan menemukan keindahan kosakata bahasa Indonesia.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon/favicon.svg">
+
+  <!-- Harus sinkron & paling awal: memasang kelas html.js / html.from-gateway sebelum paint -->
+  <script src="../../assets/js/handoff.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/beranda.css">
+</head>
+<body>
+  <!-- Layar putih sisa kilatan Gateway; hanya aktif bila datang dari Gateway -->
+  <div class="handoff" aria-hidden="true"></div>
+
+  <!-- Reveal 1 — latar & struktur -->
+  <div class="bg rv" style="--i:0" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <!-- Reveal 2 — identitas -->
+    <a class="brand rv" style="--i:1" href="beranda.html" aria-label="SASTRA — Beranda">
+      <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 21V11a8 8 0 0 1 16 0v10M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"/>
+      </svg>
+      <span class="brand__name">SASTRA</span>
+    </a>
+
+    <!-- Reveal 3 — navbar -->
+    <button class="nav__toggle rv" style="--i:2" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu rv" style="--i:2" id="nav-menu" aria-label="Navigasi utama">
+      <a href="beranda.html" aria-current="page">Beranda</a>
+      <a href="ensiklopedia.html">Ensiklopedia</a>
+      <a href="ruang_sastra.html">Ruang Sastra</a>
+      <a href="kontributor.html">Kontributor</a>
+      <a href="tentang.html">Tentang</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Reveal 4–6 — hero -->
+    <section class="hero">
+      <p class="eyebrow rv" style="--i:3">Ruang Kosakata Indonesia</p>
+      <h1 class="hero__title rv" style="--i:4">Setiap kata menyimpan <em>sebuah cerita.</em></h1>
+      <span class="rule rv" style="--i:5" aria-hidden="true"></span>
+      <p class="hero__desc rv" style="--i:5">
+        Sebuah ruang untuk mengenal, menelusuri, dan menemukan keindahan kosakata bahasa Indonesia.
+        Temukan beragam kata, makna, serta ungkapan yang dapat memperkaya bahasa
+        dan memberikan warna pada setiap karya sastra.
+      </p>
+      <div class="hero__actions rv" style="--i:6">
+        <a class="btn btn--primary" href="ensiklopedia.html">Buka Ensiklopedia</a>
+        <a class="btn btn--ghost" href="ruang_sastra.html">Masuk Ruang Sastra</a>
+      </div>
+    </section>
+
+    <!-- Reveal 7 — konten utama -->
+    <section class="kata rv" style="--i:7" aria-labelledby="kata-judul">
+      <p class="eyebrow" id="kata-judul">Kata Pilihan</p>
+      <div class="kata__body">
+        <div>
+          <p class="kata__word">Renjana</p>
+          <p class="kata__meta">ren·ja·na &nbsp;•&nbsp; nomina</p>
+        </div>
+        <p class="kata__meaning">Rasa hati yang kuat, seperti rindu, cinta kasih, atau gairah.</p>
+      </div>
+    </section>
+
+    <section class="jelajah rv" style="--i:8" aria-label="Jelajahi SASTRA">
+      <a class="card" href="ensiklopedia.html">
+        <span class="card__no">01</span>
+        <h2 class="card__title">Ensiklopedia</h2>
+        <p>Telusuri kosakata beserta makna, asal-usul, dan contoh penggunaannya.</p>
+        <span class="card__more">Buka &rarr;</span>
+      </a>
+      <a class="card" href="ruang_sastra.html">
+        <span class="card__no">02</span>
+        <h2 class="card__title">Ruang Sastra</h2>
+        <p>Ruang untuk membaca dan menyusun karya yang diperkaya diksi pilihan.</p>
+        <span class="card__more">Buka &rarr;</span>
+      </a>
+      <a class="card" href="kontributor.html">
+        <span class="card__no">03</span>
+        <h2 class="card__title">Kontributor</h2>
+        <p>Kenali orang-orang yang merawat dan memperkaya khazanah kata di SASTRA.</p>
+        <span class="card__more">Buka &rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer rv" style="--i:9">
+    <p>&copy; 2026 SASTRA &mdash; sebuah ruang untuk kata.</p>
+  </footer>
+
+  <script src="../../assets/js/beranda.js"></script>
+</body>
+</html>

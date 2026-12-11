@@ -4,6 +4,7 @@ sastra/
             beranda.css
             error.css
             index.css
+            tokens.css
         font/
         icon/
             favicon.svg
@@ -12,6 +13,7 @@ sastra/
             lanskap-malam.svg
         js/
             beranda.js
+            handoff.js
             index.js
     catatan/
         struktur_folder.txt

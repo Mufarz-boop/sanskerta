@@ -11,10 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/index.css">
 </head>
 <body>
-  <main class="gateway">
+  <main class="gateway" data-state="GATEWAY_REVEAL">
+    <!-- Lapisan visual (Phase 01) -->
+    <div class="gateway__bg" aria-hidden="true"></div>
+    <div class="gateway__veil" aria-hidden="true"></div>
+    <div class="gateway__glow" aria-hidden="true"></div>
+
     <section class="gateway__content">
       <p class="gateway__eyebrow">Selamat Datang</p>
       <h1 class="gateway__title">SASTRA</h1>
@@ -26,6 +32,13 @@
       </p>
       <a class="gateway__button" id="btn-mulai" href="pages/landing_page/beranda.html">Mulai Menjelajah</a>
     </section>
+
+    <!-- Phase 05: kilatan putih horizontal -->
+    <div class="flash" aria-hidden="true">
+      <div class="flash__fill"></div>
+      <div class="flash__line"></div>
+    </div>
+    <!-- Canvas partikel (Phase 02–04) dibuat oleh index.js hanya saat dibutuhkan -->
   </main>
 
   <script src="assets/js/index.js"></script>

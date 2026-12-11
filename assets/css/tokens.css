@@ -1,0 +1,17 @@
+/* ==========================================================
+   SASTRA — Design tokens (dipakai bersama Gateway & Beranda)
+   ========================================================== */
+:root {
+  --midnight-brown: #29150E;
+  --deep-cocoa: #321A13;
+  --antique-gold: #D9AD66;
+  --warm-amber: #D99B50;
+  --amber-hover: #E5AE68;
+  --literary-ivory: #FFF1DC;
+  --soft-cream: #F4E5D3;
+  --void: #150A06; /* gelap pekat untuk fase transisi */
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+}
