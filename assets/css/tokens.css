@@ -15,3 +15,30 @@
   --font-sans: "DM Sans", system-ui, sans-serif;
   --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* ---------- Transisi antarhalaman ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-cine);
+}
+
+/* Navbar diperlakukan sebagai elemen yang sama di semua halaman */
+.nav { view-transition-name: sastra-nav; }
+
+/* Navbar tidak ikut animasi masuk ulang, supaya tidak berkedip */
+html.js .brand.rv,
+html.js .nav__toggle.rv,
+html.js .nav__menu.rv { animation: none !important; }
+
+html.js .brand.rv,
+html.js .nav__toggle.rv { opacity: 1 !important; }
+
+@media (min-width: 821px) {
+  html.js .nav__menu.rv { opacity: 1 !important; }
+}
