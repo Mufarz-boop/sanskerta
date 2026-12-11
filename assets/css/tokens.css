@@ -42,3 +42,7 @@ html.js .nav__toggle.rv { opacity: 1 !important; }
 @media (min-width: 821px) {
   html.js .nav__menu.rv { opacity: 1 !important; }
 }
+
+/* Sembunyikan scrollbar, gulir tetap berfungsi */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
