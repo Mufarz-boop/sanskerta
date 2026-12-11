@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ensiklopedia</title>
+  <meta name="description" content="Gerbang menuju perpustakaan kosakata SASTRA: kenali sistem klasifikasi Mahāvarga dan Upavarga serta dua puluh kelompok pengetahuan yang menata kekayaan kata bahasa Indonesia.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon/favicon.svg">
+
+  <!-- Harus sinkron & paling awal: memasang kelas html.js / html.from-gateway sebelum paint -->
+  <script src="../../assets/js/handoff.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/ensiklopedia.css">
+</head>
+<body>
+  <!-- Layar putih sisa kilatan Gateway; hanya aktif bila datang dari Gateway -->
+  <div class="handoff" aria-hidden="true"></div>
+
+  <!-- Pola punggung buku (dekoratif) dipakai oleh .rak di bagian penutup -->
+  <svg width="0" height="0" focusable="false" aria-hidden="true" style="position:absolute">
+    <defs>
+      <pattern id="rak-pola" width="300" height="72" patternUnits="userSpaceOnUse">
+        <g style="fill: var(--antique-gold)">
+          <rect x="2"   y="26" width="10" height="44" opacity=".22"/>
+          <rect x="14"  y="34" width="7"  height="36" opacity=".14"/>
+          <rect x="23"  y="18" width="12" height="52" opacity=".26"/>
+          <rect x="37"  y="30" width="8"  height="40" opacity=".16"/>
+          <rect x="47"  y="12" width="14" height="58" opacity=".30"/>
+          <rect x="63"  y="36" width="9"  height="34" opacity=".14"/>
+          <rect x="74"  y="22" width="11" height="48" opacity=".22"/>
+          <rect x="87"  y="28" width="7"  height="42" opacity=".16"/>
+          <rect x="96"  y="14" width="13" height="56" opacity=".28"/>
+          <rect x="111" y="32" width="9"  height="38" opacity=".14"/>
+          <rect x="122" y="20" width="10" height="50" opacity=".22"/>
+          <rect x="134" y="37" width="8"  height="33" opacity=".12"/>
+          <rect x="144" y="16" width="12" height="54" opacity=".26"/>
+          <rect x="158" y="26" width="7"  height="44" opacity=".16"/>
+          <rect x="167" y="10" width="11" height="60" opacity=".30"/>
+          <rect x="180" y="31" width="9"  height="39" opacity=".14"/>
+          <rect x="191" y="23" width="13" height="47" opacity=".22"/>
+          <rect x="206" y="35" width="8"  height="35" opacity=".12"/>
+          <rect x="216" y="15" width="12" height="55" opacity=".28"/>
+          <rect x="230" y="29" width="7"  height="41" opacity=".16"/>
+          <rect x="239" y="21" width="10" height="49" opacity=".22"/>
+          <rect x="251" y="13" width="14" height="57" opacity=".30"/>
+          <rect x="267" y="33" width="8"  height="37" opacity=".14"/>
+          <rect x="277" y="24" width="12" height="46" opacity=".20"/>
+          <rect x="291" y="30" width="7"  height="40" opacity=".14"/>
+          <!-- pita emas tipis pada beberapa punggung buku -->
+          <rect x="23"  y="26" width="12" height="1.5" opacity=".55"/>
+          <rect x="47"  y="20" width="14" height="1.5" opacity=".55"/>
+          <rect x="96"  y="22" width="13" height="1.5" opacity=".55"/>
+          <rect x="144" y="24" width="12" height="1.5" opacity=".55"/>
+          <rect x="167" y="18" width="11" height="1.5" opacity=".55"/>
+          <rect x="216" y="23" width="12" height="1.5" opacity=".55"/>
+          <rect x="251" y="21" width="14" height="1.5" opacity=".55"/>
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- A. NAVBAR -->
+  <header class="nav" id="nav">
+    <a class="brand rv" style="--i:0" href="beranda.html" aria-label="SASTRA — Beranda">
+      <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 21V11a8 8 0 0 1 16 0v10M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"/>
+      </svg>
+      <span class="brand__name">SASTRA</span>
+    </a>
+
+    <button class="nav__toggle rv" style="--i:1" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu rv" style="--i:1" id="nav-menu" aria-label="Navigasi utama">
+      <a href="beranda.html">Beranda</a>
+      <a href="ensiklopedia.html" aria-current="page">Ensiklopedia</a>
+      <a href="kontributor.html">Kontributor</a>
+      <a href="ruang_sastra.html">Ruang Sastra</a>
+      <a href="tentang.html">Tentang</a>
+    </nav>
+  </header>
+
+  <main id="konten">
+
+    <!-- B. HERO — SELAMAT DATANG DI PERPUSTAKAAN KATA -->
+    <section class="hero" aria-labelledby="hero-judul">
+      <div class="hero__bg rv" style="--i:0" aria-hidden="true"></div>
+      <p class="hero__catnum rv" style="--i:6" aria-hidden="true">Katalog Kosakata &middot; M-001 &mdash; M-020</p>
+
+      <div class="hero__inner gerbang">
+        <p class="eyebrow rv" style="--i:2">Perpustakaan Kosakata SASTRA</p>
+        <h1 class="hero__title rv" id="hero-judul" style="--i:3">Sebuah Perpustakaan untuk Menemukan <em>Kekayaan Kata.</em></h1>
+        <span class="rule rv" style="--i:4" aria-hidden="true"></span>
+        <p class="hero__desc rv" style="--i:4">
+          Di dalam setiap kata tersimpan makna, gagasan, dan cara manusia memahami dunia. SASTRA menghadirkan
+          sebuah perpustakaan digital yang menyusun kekayaan kosakata bahasa Indonesia ke dalam kelompok-kelompok
+          pengetahuan yang saling terhubung.
+        </p>
+        <div class="hero__actions rv" style="--i:5">
+          <a class="btn" href="../ensiklopedia/index.html" data-gerbang>
+            <span>Masuk ke Ensiklopedia</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="link-quiet" href="#sistem">Kenali sistem klasifikasinya</a>
+        </div>
+        <p class="gerbang__info" role="status"></p>
+      </div>
+
+      <aside class="plakat rv" style="--i:6" aria-label="Ringkasan struktur koleksi">
+        <p class="plakat__label">Klasifikasi Koleksi</p>
+        <p class="plakat__num" aria-hidden="true">20</p>
+        <p class="plakat__text"><span class="visually-hidden">20 </span>Mahāvarga<br><span class="plakat__kode">M-001 &mdash; M-020</span></p>
+      </aside>
+    </section>
+
+    <!-- C. MENGENAL SISTEM PERPUSTAKAAN -->
+    <section class="section section--cocoa" id="sistem" aria-labelledby="sistem-judul">
+      <header class="section__head sr">
+        <p class="eyebrow">Sistem Klasifikasi</p>
+        <h2 class="title" id="sistem-judul">Sebuah Sistem untuk Menata Kekayaan Kata.</h2>
+        <p class="section__desc">Untuk memudahkan penelusuran, koleksi kosakata SASTRA disusun melalui sistem klasifikasi bertingkat. Setiap kata ditempatkan dalam kelompok yang sesuai dengan makna dan konteksnya.</p>
+      </header>
+
+      <ol class="tingkat" role="list">
+        <li class="tingkat__item sr">
+          <span class="tingkat__plat" aria-hidden="true">Tingkat I</span>
+          <span class="tingkat__num" aria-hidden="true">01</span>
+          <h3 class="tingkat__name">Mahāvarga</h3>
+          <p>Kelompok koleksi utama yang menaungi suatu bidang makna atau pengetahuan.</p>
+        </li>
+        <li class="tingkat__item sr">
+          <span class="tingkat__plat" aria-hidden="true">Tingkat II</span>
+          <span class="tingkat__num" aria-hidden="true">02</span>
+          <h3 class="tingkat__name">Upavarga</h3>
+          <p>Subkelompok yang menguraikan Mahāvarga menjadi ruang pembahasan yang lebih khusus.</p>
+        </li>
+        <li class="tingkat__item sr">
+          <span class="tingkat__plat" aria-hidden="true">Tingkat III</span>
+          <span class="tingkat__num" aria-hidden="true">03</span>
+          <h3 class="tingkat__name">Entri Kosakata</h3>
+          <p>Kumpulan kata beserta informasi kebahasaan dan maknanya yang ditempatkan dalam Upavarga.</p>
+        </li>
+      </ol>
+
+      <p class="alur sr">
+        <span>Mahāvarga</span>
+        <span class="alur__panah" aria-hidden="true">&rarr;</span><span class="visually-hidden"> lalu </span>
+        <span>Upavarga</span>
+        <span class="alur__panah" aria-hidden="true">&rarr;</span><span class="visually-hidden"> lalu </span>
+        <span>Entri Kosakata</span>
+      </p>
+    </section>
+
+    <!-- D. MAHĀVARGA — KELOMPOK KOLEKSI UTAMA -->
+    <section class="section section--void" aria-labelledby="mahavarga-judul">
+      <header class="section__head sr">
+        <p class="eyebrow">Mahāvarga</p>
+        <h2 class="title" id="mahavarga-judul">Dua Puluh Kelompok Pengetahuan.</h2>
+        <p class="section__desc">Perpustakaan SASTRA disusun ke dalam dua puluh Mahāvarga yang menjadi dasar pengelompokan berbagai kosakata.</p>
+      </header>
+
+      <!-- Urutan dan nama mengikuti spreadsheet sumber. Jangan diubah sepihak. -->
+      <ol class="koleksi" role="list">
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">1</span>
+          <p class="koleksi__kode">M-001</p>
+          <h3 class="koleksi__name">Alam dan Lingkungan</h3>
+          <p class="koleksi__desc">Kata-kata yang berkaitan dengan alam, unsur-unsurnya, dan lingkungan tempat makhluk hidup berada.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">2</span>
+          <p class="koleksi__kode">M-002</p>
+          <h3 class="koleksi__name">Makhluk Hidup</h3>
+          <p class="koleksi__desc">Kosakata mengenai ragam makhluk hidup di sekitar manusia.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">3</span>
+          <p class="koleksi__kode">M-003</p>
+          <h3 class="koleksi__name">Tubuh dan Anatomi</h3>
+          <p class="koleksi__desc">Kata untuk menyebut bagian-bagian tubuh dan susunannya.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">4</span>
+          <p class="koleksi__kode">M-004</p>
+          <h3 class="koleksi__name">Pikiran dan Kejiwaan</h3>
+          <p class="koleksi__desc">Kosakata tentang cara berpikir, kesadaran, dan keadaan batin.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">5</span>
+          <p class="koleksi__kode">M-005</p>
+          <h3 class="koleksi__name">Perasaan dan Emosi</h3>
+          <p class="koleksi__desc">Kata-kata untuk menyebut rasa dan gejolak batin.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">6</span>
+          <p class="koleksi__kode">M-006</p>
+          <h3 class="koleksi__name">Masyarakat dan Hubungan Sosial</h3>
+          <p class="koleksi__desc">Kosakata mengenai kehidupan bersama dan hubungan antarmanusia.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">7</span>
+          <p class="koleksi__kode">M-007</p>
+          <h3 class="koleksi__name">Keluarga dan Kekerabatan</h3>
+          <p class="koleksi__desc">Kata-kata yang menamai ikatan dalam keluarga dan kerabat.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">8</span>
+          <p class="koleksi__kode">M-008</p>
+          <h3 class="koleksi__name">Manusia dan Identitas</h3>
+          <p class="koleksi__desc">Kosakata tentang diri manusia dan jati dirinya.</p>
+        </li>
+        <!-- TINJAUAN EJAAN: "Kepercayan" ditulis persis seperti di spreadsheet sumber.
+             Kemungkinan ejaan baku "Kepercayaan"; menunggu keputusan pemilik data, tidak dikoreksi diam-diam. -->
+        <li class="koleksi__item sr" data-ejaan-sumber-perlu-ditinjau="Kepercayan">
+          <span class="koleksi__ghost" aria-hidden="true">9</span>
+          <p class="koleksi__kode">M-009</p>
+          <h3 class="koleksi__name">Agama, Kepercayan, dan Moralitas</h3>
+          <p class="koleksi__desc">Kata-kata yang bertalian dengan keyakinan, ajaran, dan nilai moral.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">10</span>
+          <p class="koleksi__kode">M-010</p>
+          <h3 class="koleksi__name">Pengetahuan dan Pendidikan</h3>
+          <p class="koleksi__desc">Kosakata mengenai ilmu, belajar, dan pengajaran.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">11</span>
+          <p class="koleksi__kode">M-011</p>
+          <h3 class="koleksi__name">Seni dan Kebudayaan</h3>
+          <p class="koleksi__desc">Kata-kata dari dunia seni dan kebudayaan.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">12</span>
+          <p class="koleksi__kode">M-012</p>
+          <h3 class="koleksi__name">Bahasa dan Komunikasi</h3>
+          <p class="koleksi__desc">Kosakata tentang bahasa itu sendiri dan cara manusia berkomunikasi.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">13</span>
+          <p class="koleksi__kode">M-013</p>
+          <h3 class="koleksi__name">Waktu dan Periode</h3>
+          <p class="koleksi__desc">Kata-kata penanda waktu dan rentang masa.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">14</span>
+          <p class="koleksi__kode">M-014</p>
+          <h3 class="koleksi__name">Tempat dan Geografi</h3>
+          <p class="koleksi__desc">Kosakata mengenai tempat, wilayah, dan bentang bumi.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">15</span>
+          <p class="koleksi__kode">M-015</p>
+          <h3 class="koleksi__name">Benda dan Material</h3>
+          <p class="koleksi__desc">Kata untuk menyebut benda dan bahan pembentuknya.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">16</span>
+          <p class="koleksi__kode">M-016</p>
+          <h3 class="koleksi__name">Tindakan dan Aktivitas</h3>
+          <p class="koleksi__desc">Kosakata tentang perbuatan dan kegiatan manusia.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">17</span>
+          <p class="koleksi__kode">M-017</p>
+          <h3 class="koleksi__name">Bilangan dan Kuantitas</h3>
+          <p class="koleksi__desc">Kata-kata yang menyatakan bilangan, jumlah, dan ukuran.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">18</span>
+          <p class="koleksi__kode">M-018</p>
+          <h3 class="koleksi__name">Sifat dan Karakteristik</h3>
+          <p class="koleksi__desc">Kosakata untuk menggambarkan sifat dan ciri.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">19</span>
+          <p class="koleksi__kode">M-019</p>
+          <h3 class="koleksi__name">Hubungan dan Keterkaitan</h3>
+          <p class="koleksi__desc">Kata-kata yang menyatakan pertalian antara satu hal dan hal lainnya.</p>
+        </li>
+        <li class="koleksi__item sr">
+          <span class="koleksi__ghost" aria-hidden="true">20</span>
+          <p class="koleksi__kode">M-020</p>
+          <h3 class="koleksi__name">Konsep dan Filosofi</h3>
+          <p class="koleksi__desc">Kosakata tentang gagasan abstrak dan pemikiran mendasar.</p>
+        </li>
+      </ol>
+
+      <p class="koleksi__catatan sr">Daftar ini hanyalah pengantar koleksi. Upavarga dan entri kosakata dapat ditelusuri di perpustakaan utama.</p>
+    </section>
+
+    <!-- E. CARA MENJELAJAHI KOLEKSI -->
+    <section class="section section--cocoa" aria-labelledby="jelajah-judul">
+      <div class="split">
+        <header class="split__head sr">
+          <p class="eyebrow">Cara Menjelajahi</p>
+          <h2 class="title" id="jelajah-judul">Menelusuri Kata, Selangkah demi Selangkah.</h2>
+        </header>
+
+        <ol class="jalan" role="list">
+          <li class="jalan__step sr">
+            <span class="jalan__num" aria-hidden="true">1</span>
+            <div>
+              <h3 class="jalan__verb">Pilih</h3>
+              <p>Pilih Mahāvarga yang sesuai dengan bidang makna yang ingin dijelajahi.</p>
+            </div>
+          </li>
+          <li class="jalan__step sr">
+            <span class="jalan__num" aria-hidden="true">2</span>
+            <div>
+              <h3 class="jalan__verb">Masuk</h3>
+              <p>Masuk ke Upavarga untuk menemukan subkelompok yang lebih spesifik.</p>
+            </div>
+          </li>
+          <li class="jalan__step sr">
+            <span class="jalan__num" aria-hidden="true">3</span>
+            <div>
+              <h3 class="jalan__verb">Telusuri</h3>
+              <p>Telusuri entri kosakata untuk mempelajari kata dan maknanya.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- F. GERBANG MENUJU PERPUSTAKAAN UTAMA -->
+    <section class="closing" aria-labelledby="penutup-judul">
+      <div class="closing__inner gerbang sr">
+        <h2 class="closing__title" id="penutup-judul">Masih Banyak Kata yang Menunggu <em>untuk Ditemukan.</em></h2>
+        <span class="rule rule--center" aria-hidden="true"></span>
+        <p class="closing__desc">Jelajahi perpustakaan SASTRA dan temukan beragam kosakata yang dapat memperkaya pemahaman, ekspresi, dan karya sastra.</p>
+        <a class="btn" href="../ensiklopedia/index.html" data-gerbang>
+          <span>Jelajahi Seluruh Koleksi</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="gerbang__info gerbang__info--center" role="status"></p>
+      </div>
+
+      <svg class="rak" aria-hidden="true" focusable="false">
+        <rect width="100%" height="72" fill="url(#rak-pola)"/>
+        <rect y="70" width="100%" height="1.5" style="fill: var(--antique-gold)" opacity=".5"/>
+      </svg>
+    </section>
+  </main>
+
+  <!-- G. FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__about">
+        <a class="brand" href="beranda.html" aria-label="SASTRA — Beranda">
+          <svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 21V11a8 8 0 0 1 16 0v10M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"/>
+          </svg>
+          <span class="brand__name">SASTRA</span>
+        </a>
+        <p>Ruang digital untuk mengenal, menelusuri, dan menemukan kekayaan kosakata bahasa Indonesia.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Navigasi footer">
+        <a href="beranda.html">Beranda</a>
+        <a href="ensiklopedia.html" aria-current="page">Ensiklopedia</a>
+        <a href="kontributor.html">Kontributor</a>
+        <a href="ruang_sastra.html">Ruang Sastra</a>
+        <a href="tentang.html">Tentang</a>
+      </nav>
+    </div>
+    <p class="footer__copy">&copy; 2026 SASTRA</p>
+  </footer>
+
+  <script src="../../assets/js/ensiklopedia.js"></script>
+</body>
+</html>
