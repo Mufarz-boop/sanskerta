@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kontributor — SASTRA</title>
-  <meta name="description" content="SASTRA tumbuh melalui gagasan, pengetahuan, dan kontribusi dari mereka yang peduli pada bahasa Indonesia. Kenali bentuk, nilai, dan proses kontribusi di SASTRA.">
+  <title>Kontributor</title>
+  <meta name="description" content="Kenali orang-orang yang mengambil bagian dalam perjalanan SASTRA: profil, peran, dan bidang kontribusi mereka dalam memperkaya ruang bahasa Indonesia.">
   <link rel="icon" type="image/svg+xml" href="../../assets/icon/favicon.svg">
 
   <!-- Harus sinkron & paling awal: memasang kelas html.js / html.from-gateway sebelum paint -->
@@ -44,147 +44,63 @@
 
   <main id="konten">
 
-    <!-- 1. HERO -->
+    <!-- HERO (ringkas) -->
     <section class="hero" aria-labelledby="hero-judul">
       <div class="hero__bg rv" style="--i:0" aria-hidden="true"></div>
-      <span class="hero__line" aria-hidden="true"></span>
       <div class="hero__inner">
-        <p class="eyebrow rv" style="--i:2">Kontributor SASTRA</p>
-        <h1 class="hero__title rv" id="hero-judul" style="--i:3">Di Balik Setiap Kata, Ada Mereka yang Turut <em>Menjaganya.</em></h1>
+        <p class="eyebrow rv" style="--i:2">Keluarga SASTRA</p>
+        <h1 class="hero__title rv" id="hero-judul" style="--i:3">Orang-Orang di Balik Perjalanan <em>SASTRA.</em></h1>
         <span class="rule rv" style="--i:4" aria-hidden="true"></span>
         <p class="hero__desc rv" style="--i:4">
-          SASTRA tumbuh melalui gagasan, pengetahuan, dan kontribusi dari mereka yang memiliki kepedulian
-          terhadap bahasa Indonesia. Setiap sumbangan pemikiran menjadi bagian dari perjalanan untuk
-          mengenal dan memperkaya khazanah kosakata.
+          Setiap gagasan memiliki orang-orang yang merawatnya. Kenali mereka yang mengambil bagian dalam
+          perjalanan SASTRA, menghadirkan pengetahuan, dan turut memperkaya ruang bahasa Indonesia.
         </p>
       </div>
     </section>
 
-    <!-- 2. PENGANTAR -->
-    <section class="section section--void" aria-labelledby="pengantar-judul">
-      <div class="split">
-        <header class="split__head sr">
-          <p class="eyebrow">Pengantar</p>
-          <h2 class="title" id="pengantar-judul">Sebuah Ruang yang Dibangun Bersama.</h2>
-        </header>
-        <div class="prose">
-          <p class="prose__lead sr">Kekayaan bahasa tidak dapat dijelajahi hanya melalui satu sudut pandang. Setiap orang memiliki pengetahuan, pengalaman, dan cara tersendiri dalam memahami kata.</p>
-          <p class="sr">Melalui kontribusi berbagai pemikiran, SASTRA berupaya menghadirkan ruang eksplorasi bahasa yang lebih luas. Kontributor menjadi bagian penting dalam proses pengenalan, pengumpulan, penulisan, dan pengembangan materi yang disajikan di dalam platform.</p>
+    <!-- STATISTIK (hanya muncul bila dapat dihitung dari data nyata) -->
+    <section class="stats" id="stats" aria-label="Ringkasan kontributor" hidden>
+      <dl class="stats__list" id="stats-list"></dl>
+    </section>
+
+    <!-- DIREKTORI -->
+    <section class="directory" aria-labelledby="direktori-judul">
+      <h2 class="visually-hidden" id="direktori-judul">Direktori Kontributor</h2>
+
+      <!-- Pencarian & filter: disembunyikan sampai ada data -->
+      <div class="toolbar" id="toolbar" hidden>
+        <div class="search">
+          <label class="visually-hidden" for="cari">Cari kontributor berdasarkan nama</label>
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="search__input" id="cari" type="search" placeholder="Cari nama kontributor" autocomplete="off">
         </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter bidang atau peran" hidden></div>
       </div>
-    </section>
+      <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
 
-    <!-- 3. BENTUK KONTRIBUSI -->
-    <section class="section section--cocoa" aria-labelledby="bentuk-judul">
-      <header class="section__head sr">
-        <p class="eyebrow">Bentuk Kontribusi</p>
-        <h2 class="title" id="bentuk-judul">Setiap Pengetahuan Memiliki Ruang untuk Berkontribusi.</h2>
-        <p class="section__lead">Kontribusi dapat hadir dalam berbagai bentuk. Tidak harus selalu melalui tulisan panjang, sebab setiap pengetahuan yang dibagikan dapat membantu memperkaya pemahaman terhadap bahasa.</p>
-      </header>
-      <ol class="forms">
-        <li class="forms__row sr">
-          <span class="forms__no" aria-hidden="true">01</span>
-          <h3 class="forms__name">Penelusuran Kosakata</h3>
-          <p>Membantu menemukan kosakata bahasa Indonesia, termasuk kata yang jarang digunakan, memiliki keunikan, atau menyimpan makna tertentu.</p>
-        </li>
-        <li class="forms__row sr">
-          <span class="forms__no" aria-hidden="true">02</span>
-          <h3 class="forms__name">Penulisan dan Pengembangan Materi</h3>
-          <p>Menyusun penjelasan, uraian, dan materi informatif mengenai kosakata serta penggunaannya.</p>
-        </li>
-        <li class="forms__row sr">
-          <span class="forms__no" aria-hidden="true">03</span>
-          <h3 class="forms__name">Kajian Makna dan Konteks</h3>
-          <p>Membantu memperjelas definisi, nuansa makna, konteks, dan penggunaan kata secara tepat.</p>
-        </li>
-        <li class="forms__row sr">
-          <span class="forms__no" aria-hidden="true">04</span>
-          <h3 class="forms__name">Penyuntingan Bahasa</h3>
-          <p>Mendukung ketepatan penulisan, keterbacaan, konsistensi, dan kualitas penyajian materi.</p>
-        </li>
-        <li class="forms__row sr">
-          <span class="forms__no" aria-hidden="true">05</span>
-          <h3 class="forms__name">Dokumentasi dan Referensi</h3>
-          <p>Membantu mengumpulkan serta meninjau sumber referensi yang relevan untuk mendukung keakuratan informasi.</p>
-        </li>
-      </ol>
-    </section>
+      <ul class="grid" id="grid"></ul>
 
-    <!-- 4. NILAI KONTRIBUSI -->
-    <section class="section section--void" aria-labelledby="nilai-judul">
-      <header class="section__head sr">
-        <p class="eyebrow">Nilai Kontribusi</p>
-        <h2 class="title" id="nilai-judul">Bukan Sekadar Mengumpulkan Kata.</h2>
-        <p class="section__lead">Setiap kontribusi memiliki tanggung jawab untuk menjaga kualitas informasi dan menghargai kekayaan bahasa Indonesia.</p>
-      </header>
-      <ul class="pillars">
-        <li class="pillars__item sr">
-          <h3 class="pillars__name">Ketepatan</h3>
-          <p>Informasi harus disajikan dengan memperhatikan makna dan konteks penggunaan kata.</p>
-        </li>
-        <li class="pillars__item sr">
-          <h3 class="pillars__name">Kredibilitas</h3>
-          <p>Materi perlu didukung sumber yang dapat dipertanggungjawabkan.</p>
-        </li>
-        <li class="pillars__item sr">
-          <h3 class="pillars__name">Keterbacaan</h3>
-          <p>Informasi disampaikan menggunakan bahasa yang jelas, runtut, dan mudah dipahami.</p>
-        </li>
-        <li class="pillars__item sr">
-          <h3 class="pillars__name">Apresiasi</h3>
-          <p>Setiap kosakata diperlakukan sebagai bagian dari kekayaan bahasa yang layak dikenal dan dipelajari.</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 5. PROSES KONTRIBUSI -->
-    <section class="section section--cocoa" aria-labelledby="proses-judul">
-      <header class="section__head sr">
-        <p class="eyebrow">Proses Kontribusi</p>
-        <h2 class="title" id="proses-judul">Dari Sebuah Temuan Menjadi Pengetahuan.</h2>
-      </header>
-      <ol class="timeline">
-        <li class="timeline__step sr">
-          <span class="timeline__no" aria-hidden="true">01</span>
-          <h3 class="timeline__name">Penemuan</h3>
-          <p>Menemukan kata, ungkapan, atau topik bahasa yang menarik untuk dibahas.</p>
-        </li>
-        <li class="timeline__step sr">
-          <span class="timeline__no" aria-hidden="true">02</span>
-          <h3 class="timeline__name">Penelusuran</h3>
-          <p>Mengumpulkan informasi dan referensi yang relevan.</p>
-        </li>
-        <li class="timeline__step sr">
-          <span class="timeline__no" aria-hidden="true">03</span>
-          <h3 class="timeline__name">Penyusunan</h3>
-          <p>Mengembangkan informasi menjadi materi yang terstruktur.</p>
-        </li>
-        <li class="timeline__step sr">
-          <span class="timeline__no" aria-hidden="true">04</span>
-          <h3 class="timeline__name">Peninjauan</h3>
-          <p>Memeriksa ketepatan makna, penulisan, dan sumber informasi.</p>
-        </li>
-        <li class="timeline__step sr">
-          <span class="timeline__no" aria-hidden="true">05</span>
-          <h3 class="timeline__name">Publikasi</h3>
-          <p>Menyajikan materi setelah melalui proses pemeriksaan yang diperlukan.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 6. PENUTUP -->
-    <section class="closing" aria-labelledby="penutup-judul">
-      <div class="closing__inner sr">
-        <h2 class="closing__title" id="penutup-judul">Bahasa Terus Berkembang. <em>Pengetahuan Tumbuh Melalui Berbagi.</em></h2>
-        <span class="rule rule--center" aria-hidden="true"></span>
-        <p class="closing__desc">Setiap kata memiliki cerita, dan setiap pengetahuan memiliki kesempatan untuk dibagikan. Mari terus mengenal, mempelajari, dan mengapresiasi kekayaan bahasa Indonesia.</p>
-        <a class="btn" href="ensiklopedia.html">
-          <span>Jelajahi Ensiklopedia</span>
-          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-        </a>
+      <!-- Empty state bawaan; JS menyembunyikannya bila data tersedia -->
+      <div class="empty" id="empty">
+        <svg class="empty__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"/></svg>
+        <p class="empty__title">Belum ada kontributor yang ditampilkan.</p>
+        <p class="empty__text">Ruang ini akan menjadi tempat untuk mengenal orang-orang yang turut membangun SASTRA.</p>
       </div>
+      <div class="empty" id="no-result" hidden>
+        <p class="empty__title">Tidak ada kontributor yang cocok.</p>
+        <p class="empty__text">Coba kata kunci lain atau pilih filter yang berbeda.</p>
+      </div>
+      <noscript><p class="empty__text">Aktifkan JavaScript untuk melihat daftar kontributor.</p></noscript>
     </section>
   </main>
+
+  <!-- Panel detail profil -->
+  <dialog class="profile" id="profile" aria-labelledby="profile-name">
+    <button class="profile__close" id="profile-close" type="button" aria-label="Tutup profil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="profile__body" id="profile-body"></div>
+  </dialog>
 
   <!-- FOOTER -->
   <footer class="footer">
