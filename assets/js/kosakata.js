@@ -2290,6 +2290,9 @@
     this.setAttribute('aria-expanded', String($('menu').classList.toggle('is-open')));
   };
 
+  // BARU: klik di mana saja menutup modal
+  $('detail').onclick = function () { this.close(); };
+
   var p = new URLSearchParams(location.search);
   upa = namaUpa[p.get('upavarga')] ? p.get('upavarga') : '';
   maha = upa.slice(0, 5) || (namaMaha[p.get('mahavarga')] ? p.get('mahavarga') : '');
