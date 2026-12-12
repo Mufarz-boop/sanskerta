@@ -2191,7 +2191,7 @@
     { jenis: 'Diksi', kata: 'Sasmita', makna: 'isyarat; tanda; petunjuk', kelas: 'Nomina', gender: 'Netral', asal: 'Jawa'},
   ];
 
-  var $ = function (id) { return document.getElementById(id); };
+    var $ = function (id) { return document.getElementById(id); };
   var WARNA = ['#6e4a96', '#b8517a', '#a9605b', '#a85d1c', '#35706f', '#4a5cab', '#735a93'];
   var mode = 'kategori', maha = '', upa = '';
   var namaMaha = {}, namaUpa = {};
@@ -2248,6 +2248,7 @@
       b.setAttribute('aria-pressed', String(b.dataset.k === nilai));
     });
   }
+
   function isiUpa() {
     $('upa').textContent = '';
     if (!maha) return;
@@ -2255,7 +2256,12 @@
       var b = el('button', u.nama, $('upa'));
       b.type = 'button';
       b.dataset.k = u.kode;
-      b.onclick = function () { upa = u.kode; tandai('upa', upa); tampil(); };
+      b.onclick = function () {
+        // klik chip yang sama = kembali ke "Semua"
+        upa = (upa === u.kode) ? '' : u.kode;
+        tandai('upa', upa);
+        tampil();
+      };
     });
     tandai('upa', upa);
   }
@@ -2267,7 +2273,14 @@
     b.dataset.k = m[0];
     b.style.backgroundColor = WARNA[i % WARNA.length];
     b.style.height = 210 + (i * 37) % 60 + 'px';
-    b.onclick = function () { maha = m[0]; upa = ''; tandai('rak', maha); isiUpa(); tampil(); };
+    b.onclick = function () {
+      // klik buku yang sama = tutup buku
+      maha = (maha === m[0]) ? '' : m[0];
+      upa = '';
+      tandai('rak', maha);
+      isiUpa();
+      tampil();
+    };
   });
 
   Array.prototype.forEach.call($('mode').children, function (b) {
@@ -2290,7 +2303,7 @@
     this.setAttribute('aria-expanded', String($('menu').classList.toggle('is-open')));
   };
 
-  // BARU: klik di mana saja menutup modal
+  // klik di mana saja menutup modal
   $('detail').onclick = function () { this.close(); };
 
   var p = new URLSearchParams(location.search);
