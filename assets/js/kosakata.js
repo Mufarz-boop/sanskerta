@@ -1184,7 +1184,8 @@
     { jenis: 'Sanskerta', kata: 'vitaṇḍā', maha: 'M-012', upa: 'M-012-U06', kelas: 'Nomina', makna: 'perdebatan mencari-cari kesalahan', gender: 'Feminim'},
     { jenis: 'Sanskerta', kata: 'chala', maha: 'M-004', upa: 'M-004-U03', kelas: 'Nomina', makna: 'tipu daya; sophisme', gender: 'Netral'},
     { jenis: 'Sanskerta', kata: 'mugdha', maha: 'M-018', upa: 'M-018-U07', kelas: 'Adjektiva', makna: 'terpesona; polos; menawan', gender: 'Netral'},
-
+    { jenis: 'Sanskerta', kata: 'nayanikā', maha: 'M-003', upa: 'M-003-U01', kelas: 'Nomina', makna: 'mata yang indah; anak mata', gender: 'Feminim'},
+    
     { jenis: 'Diksi', kata: 'adagium', makna: 'peribahasa; pepatah', kelas: 'Nomina', gender: 'Netral', asal: 'Latin'},
     { jenis: 'Diksi', kata: 'hikmah', makna: 'kebijaksanaan; makna yang dalam', kelas: 'Nomina', gender: 'Netral', asal: 'Arab'},
     { jenis: 'Diksi', kata: 'biola', makna: 'alat musik gesek berdawai empat', kelas: 'Nomina', gender: 'Netral', asal: 'Portugis'},
